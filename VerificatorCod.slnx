@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="VerificatorCod.App/VerificatorCod.App.csproj" />
+  <Project Path="VerificatorCod.Library/VerificatorCod.Library.csproj" />
+</Solution>
