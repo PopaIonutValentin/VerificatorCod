@@ -5,11 +5,7 @@ namespace VerificatorCod.App
     {
         public Form1()
         {
-            InitializeComponent();
-
-            Problema problema = new Problema(3, TipProblema.Avertisment, "Paranteza ( nu este inchisa", "RegulaParanteze");
-
-            MessageBox.Show(problema.ToString());
+            InitializeComponent(); 
         }
     }
 }
