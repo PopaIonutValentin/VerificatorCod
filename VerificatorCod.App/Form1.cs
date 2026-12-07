@@ -5,7 +5,18 @@ namespace VerificatorCod.App
     {
         public Form1()
         {
-            InitializeComponent(); 
+            InitializeComponent();
+
+            string codTest = "var total = 0;\nlet variabila = 5;\nvar nume = \"Ana\";";
+
+            List<Problema> problema = new List<Problema>();
+
+            problema = RegulileJavaScript.VerificaVar(codTest);
+
+            foreach (Problema p in problema)
+            {
+                MessageBox.Show(p.ToString());
+            }
         }
     }
 }

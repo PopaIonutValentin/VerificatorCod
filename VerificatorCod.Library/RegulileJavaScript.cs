@@ -25,5 +25,31 @@ namespace VerificatorCod.Library
 
             return probleme;
         }
+
+        public static List<Problema> VerificaVar(string cod)
+        {
+            string[] text;
+
+            text = cod.Split('\n');
+
+            List<Problema> probleme = new List<Problema>();
+
+            for (int i = 0; i < text.Length; i++)
+            {
+
+                string[] cuvinte = text[i].Split(' ');
+
+                for (int j = 0; j < cuvinte.Length; j++)
+                {
+                    if (cuvinte[j] == "var")
+                    {
+                        probleme.Add(new Problema(i + 1, TipProblema.Avertisment, "foloseste let sau const in loc de var", "RegulaVar"));
+                        break;
+                    }
+                }
+            }
+
+            return probleme;
+        }
     }
 }
