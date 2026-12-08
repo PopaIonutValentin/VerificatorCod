@@ -1,4 +1,5 @@
 using VerificatorCod.Library;
+
 namespace VerificatorCod.App
 {
     public partial class Form1 : Form
@@ -7,15 +8,13 @@ namespace VerificatorCod.App
         {
             InitializeComponent();
 
-            string codTest = "var total = 0;\nlet variabila = 5;\nvar nume = \"Ana\";";
+            string codTest = "if (a == b) {}\nif (a === b) {}\nif (a != b) {}\nif (a !== b) {}\nlet x = 5;\nlet s = \"==\";\nif (a==b && c!=d) {}\nif (a ==== b) {}\nlet t = 'a == b';\nlet u = \"it's == ok\";";
 
-            List<Problema> problema = new List<Problema>();
+            List<Problema> probleme = RegulileJavaScript.VerificaEgal(codTest);
 
-            problema = RegulileJavaScript.VerificaVar(codTest);
-
-            foreach (Problema p in problema)
+            foreach (Problema problema in probleme)
             {
-                MessageBox.Show(p.ToString());
+                MessageBox.Show(problema.ToString());
             }
         }
     }

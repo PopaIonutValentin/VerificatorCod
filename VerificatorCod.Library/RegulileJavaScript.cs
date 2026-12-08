@@ -51,5 +51,66 @@ namespace VerificatorCod.Library
 
             return probleme;
         }
+
+
+        public static List<Problema> VerificaEgal(string cod)
+        {
+            string[] linii = cod.Split('\n');
+            List<Problema> probleme = new List<Problema>();
+
+            for (int i = 0; i < linii.Length; i++)
+            {
+                string linie = linii[i];
+                char ghilimeaDeschisa = ' ';
+
+                for (int j = 0; j < linie.Length; j++)
+                {
+                    if (ghilimeaDeschisa == ' ' && (linie[j] == '"' || linie[j] == '\'' || linie[j] == '`'))
+                    {
+                        ghilimeaDeschisa = linie[j];
+                        continue;
+                    }
+
+                    if (ghilimeaDeschisa != ' ')
+                    {
+                        if (linie[j] == ghilimeaDeschisa)
+                        {
+                            ghilimeaDeschisa = ' ';
+                        }
+                        continue;
+                    }
+
+                    if (linie[j] != '=')
+                    {
+                        continue;
+                    }
+
+                    int numarEgaluri = 0;
+                    while (j + numarEgaluri < linie.Length && linie[j + numarEgaluri] == '=')
+                    {
+                        numarEgaluri++;
+                    }
+
+                    bool areSemnulExclamarii = j > 0 && linie[j - 1] == '!';
+
+                    if (numarEgaluri == 2 && !areSemnulExclamarii)
+                    {
+                        probleme.Add(new Problema(i + 1, TipProblema.Avertisment, "foloseste === in loc de ==", "RegulaEgal"));
+                    }
+                    else if (numarEgaluri == 1 && areSemnulExclamarii)
+                    {
+                        probleme.Add(new Problema(i + 1, TipProblema.Avertisment, "foloseste !== in loc de !=", "RegulaEgal"));
+                    }
+                    else if (numarEgaluri > 3)
+                    {
+                        probleme.Add(new Problema(i + 1, TipProblema.Eroare, "operator invalid: prea multe =", "RegulaEgal"));
+                    }
+
+                    j += numarEgaluri - 1;
+                }
+            }
+
+            return probleme;
+        }
     }
 }
