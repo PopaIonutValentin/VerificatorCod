@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Xml;
 
@@ -53,7 +54,6 @@ namespace VerificatorCod.Library
             return probleme;
         }
 
-
         public static List<Problema> VerificaEgal(string cod)
         {
             string[] linii = cod.Split('\n');
@@ -62,22 +62,38 @@ namespace VerificatorCod.Library
             for (int i = 0; i < linii.Length; i++)
             {
                 string linie = linii[i];
-                char ghilimeaDeschisa = ' ';
+                bool ghilimele = false;
+                bool apostrof = false;
+                bool backtick = false;
 
                 for (int j = 0; j < linie.Length; j++)
                 {
-                    if (ghilimeaDeschisa == ' ' && (linie[j] == '"' || linie[j] == '\'' || linie[j] == '`'))
+                    if (linie[j] == '\\' && (ghilimele || apostrof || backtick))
                     {
-                        ghilimeaDeschisa = linie[j];
+                        j++;
                         continue;
                     }
 
-                    if (ghilimeaDeschisa != ' ')
+                    if (linie[j] == '"' && apostrof == false && backtick == false)
                     {
-                        if (linie[j] == ghilimeaDeschisa)
-                        {
-                            ghilimeaDeschisa = ' ';
-                        }
+                        ghilimele = !ghilimele;
+                        continue;
+                    }
+
+                    if (linie[j] == '\'' && ghilimele == false && backtick == false)
+                    {
+                        apostrof = !apostrof;
+                        continue;
+                    }
+
+                    if (linie[j] == '`' && ghilimele == false && apostrof == false)
+                    {
+                        backtick = !backtick;
+                        continue;
+                    }
+
+                    if (ghilimele || apostrof || backtick)
+                    {
                         continue;
                     }
 
@@ -150,6 +166,54 @@ namespace VerificatorCod.Library
             {
                 probleme.Add(new Problema(contor + 1, TipProblema.Eroare, "inchide comentariu ", "RegulaComentariului"));
             }
+
+            return probleme;
+        }
+
+        public static List<Problema> VerificaGhilimele(string cod)
+        {
+            List <Problema> probleme = new List<Problema>();
+
+            string[] linii = cod.Split("\n");
+
+            bool ghilimele = false;
+            bool apostrof = false;
+
+            for (int i = 0; i < linii.Length; i++)
+            {
+                
+                string linie = linii[i].TrimEnd('\r');
+                for (int j = 0; j < linie.Length; j++)
+                {
+                    if (linie[j] == '\\' && (ghilimele || apostrof))
+                    {
+                        j++;
+                        continue;
+                    }
+
+                    if (linie[j] == '"' && apostrof == false)
+                    {
+                        ghilimele = !ghilimele;
+                    }
+                    if(linie[j] == '\'' && ghilimele == false)
+                    {
+                        apostrof = !apostrof;
+                    }
+
+                }
+                if (ghilimele && (linie.Length == 0 || linie[linie.Length - 1] != '\\'))
+                {
+                    ghilimele = false;
+                    probleme.Add(new Problema(i + 1, TipProblema.Eroare, "inchide ghilimelele", "RegulaGhilimele"));
+                }
+                if (apostrof && (linie.Length == 0 || linie[linie.Length - 1] != '\\'))
+                {
+                    apostrof = false;
+                    probleme.Add(new Problema(i + 1, TipProblema.Eroare, "inchide apostroful", "RegulaGhilimele"));
+                }
+            }
+
+
 
             return probleme;
         }

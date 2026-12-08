@@ -8,9 +8,9 @@ namespace VerificatorCod.App
         {
             InitializeComponent();
 
-            string codTest = "let a = 1; /* scurt */\n/* lung\n   pe doua linii */\nlet b = 2;\n/* neinchis\nlet c = 3;";
+            string codTest = "let a = \"ok\";\nlet b = 'ok';\nlet c = \"neinchis;\nlet d = 'it\\'s ok';\nlet e = \"spune 'salut'\";\nlet f = 'neinchis;\nlet g = \"prima \\\na doua\";";
 
-            List<Problema> probleme = RegulileJavaScript.VerificaComentariu(codTest);
+            List<Problema> probleme = RegulileJavaScript.VerificaGhilimele(codTest);
 
             foreach (Problema problema in probleme)
             {
