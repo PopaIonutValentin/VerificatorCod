@@ -8,9 +8,9 @@ namespace VerificatorCod.App
         {
             InitializeComponent();
 
-            string codTest = "if (a == b) {}\nif (a === b) {}\nif (a != b) {}\nif (a !== b) {}\nlet x = 5;\nlet s = \"==\";\nif (a==b && c!=d) {}\nif (a ==== b) {}\nlet t = 'a == b';\nlet u = \"it's == ok\";";
+            string codTest = "let a = 1; /* scurt */\n/* lung\n   pe doua linii */\nlet b = 2;\n/* neinchis\nlet c = 3;";
 
-            List<Problema> probleme = RegulileJavaScript.VerificaEgal(codTest);
+            List<Problema> probleme = RegulileJavaScript.VerificaComentariu(codTest);
 
             foreach (Problema problema in probleme)
             {
