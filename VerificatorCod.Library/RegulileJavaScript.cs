@@ -213,7 +213,104 @@ namespace VerificatorCod.Library
                 }
             }
 
+            return probleme;
+        }
 
+        public static List<Problema> VerificaParanteze(string cod)
+        {
+            List<Problema> probleme = new List<Problema>();
+
+            string[] linii = cod.Split('\n');
+
+            List<char> parantezeDeschise = new List<char>();
+            List<int> liniiDeschidere = new List<int>();
+
+            for (int i = 0; i < linii.Length; i++)
+            {
+                string linie = linii[i];
+                bool ghilimele = false;
+                bool apostrof = false;
+                bool backtick = false;
+
+                for (int j = 0; j < linie.Length; j++)
+                {
+                    if (linie[j] == '\\' && (ghilimele || apostrof || backtick))
+                    {
+                        j++;
+                        continue;
+                    }
+
+                    if (linie[j] == '"' && apostrof == false && backtick == false)
+                    {
+                        ghilimele = !ghilimele;
+                        continue;
+                    }
+
+                    if (linie[j] == '\'' && ghilimele == false && backtick == false)
+                    {
+                        apostrof = !apostrof;
+                        continue;
+                    }
+
+                    if (linie[j] == '`' && ghilimele == false && apostrof == false)
+                    {
+                        backtick = !backtick;
+                        continue;
+                    }
+
+                    if (ghilimele || apostrof || backtick)
+                    {
+                        continue;
+                    }
+
+                    if (linie[j] == '(' || linie[j] == '{' || linie[j] == '[')
+                    {
+                        parantezeDeschise.Add(linie[j]);
+                        liniiDeschidere.Add(i + 1);
+                        continue;
+                    }
+
+                    if (linie[j] != ')' && linie[j] != '}' && linie[j] != ']')
+                    {
+                        continue;
+                    }
+
+                    char pereche = ' ';
+                    if (linie[j] == ')')
+                    {
+                        pereche = '(';
+                    }
+                    else if (linie[j] == '}')
+                    {
+                        pereche = '{';
+                    }
+                    else
+                    {
+                        pereche = '[';
+                    }
+
+                    if (parantezeDeschise.Count == 0)
+                    {
+                        probleme.Add(new Problema(i + 1, TipProblema.Eroare, $"paranteza {linie[j]} inchisa fara sa fie deschisa", "RegulaParanteze"));
+                        continue;
+                    }
+
+                    char ultimaDeschisa = parantezeDeschise[parantezeDeschise.Count - 1];
+
+                    if (ultimaDeschisa != pereche)
+                    {
+                        probleme.Add(new Problema(i + 1, TipProblema.Eroare, $"s-a deschis {ultimaDeschisa} dar s-a inchis {linie[j]}", "RegulaParanteze"));
+                    }
+
+                    parantezeDeschise.RemoveAt(parantezeDeschise.Count - 1);
+                    liniiDeschidere.RemoveAt(liniiDeschidere.Count - 1);
+                }
+            }
+
+            for (int k = 0; k < parantezeDeschise.Count; k++)
+            {
+                probleme.Add(new Problema(liniiDeschidere[k], TipProblema.Eroare, $"paranteza {parantezeDeschise[k]} nu este inchisa", "RegulaParanteze"));
+            }
 
             return probleme;
         }
