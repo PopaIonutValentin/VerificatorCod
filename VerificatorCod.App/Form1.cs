@@ -21,29 +21,58 @@ namespace VerificatorCod.App
 
             List <Problema> probleme = new List <Problema>();
 
+            if(string.IsNullOrWhiteSpace(cod))
+            {
+                MessageBox.Show("Introdu un cod JavaScript.", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                casetaCod.Focus();
+                return;
+            }
+
+            if(cod.Length > 100000)
+            {
+                MessageBox.Show("Codul este prea lung (maxim 100000 de caractere).", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                casetaCod.Focus();
+                return;
+            }
+
+            int contor = 0;
+
             if(bifaConsoleLog.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaConsoleLog(cod));
+                contor++;
             }
             if (bifaVar.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaVar(cod));
+                contor++;
             }
             if (bifaEgal.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaEgal(cod));
+                contor++;
             }
             if (bifaComentarii.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaComentariu(cod));
+                contor++;
             }
             if (bifaGhilimele.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaGhilimele(cod));
+                contor++;
             }
             if (bifaParanteze.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaParanteze(cod));
+                contor++;
+            }
+
+            if(contor == 0)
+            {
+                MessageBox.Show("Bifeaza cel putin o regula.", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                bifaConsoleLog.Focus();
+                return;
             }
 
             probleme.Sort((prima, aDoua) => prima.NumarLinie.CompareTo(aDoua.NumarLinie));
