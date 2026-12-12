@@ -133,25 +133,24 @@
             butonVerifica.TabIndex = 8;
             butonVerifica.Text = "Verifica";
             butonVerifica.UseVisualStyleBackColor = true;
+            butonVerifica.Click += butonVerifica_Click;
             // 
             // etichetaSumar
             // 
             etichetaSumar.AutoSize = true;
-            etichetaSumar.Location = new Point(1108, 136);
+            etichetaSumar.Location = new Point(748, 651);
             etichetaSumar.Name = "etichetaSumar";
             etichetaSumar.Size = new Size(0, 32);
             etichetaSumar.TabIndex = 9;
-            
             // 
             // listaProbleme
             // 
             listaProbleme.FormattingEnabled = true;
             listaProbleme.HorizontalScrollbar = true;
-            listaProbleme.Location = new Point(1133, 121);
+            listaProbleme.Location = new Point(1125, 132);
             listaProbleme.Name = "listaProbleme";
-            listaProbleme.Size = new Size(314, 612);
+            listaProbleme.Size = new Size(536, 612);
             listaProbleme.TabIndex = 10;
-            
             // 
             // Form1
             // 
