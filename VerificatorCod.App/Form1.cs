@@ -4,6 +4,8 @@ namespace VerificatorCod.App
 {
     public partial class Form1 : Form
     {
+        private List<Verificare> istoric = new List<Verificare>();
+        private string caleIstoric = Path.Combine(AppContext.BaseDirectory, "istoric.json");
         public Form1()
         {
             InitializeComponent();
@@ -12,7 +14,7 @@ namespace VerificatorCod.App
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            istoric = ManagerIstoric.Incarca(caleIstoric);
         }
 
         private void butonVerifica_Click(object sender, EventArgs e)
@@ -103,6 +105,9 @@ namespace VerificatorCod.App
             {
                 etichetaSumar.Text = $"{numarErori} erori, {numarAvertismente} avertismente";
             }
+
+            istoric.Add(new Verificare(DateTime.Now, cod, probleme));
+            ManagerIstoric.Salveaza(istoric, caleIstoric);
 
         }
     }

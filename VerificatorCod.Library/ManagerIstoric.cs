@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -9,7 +10,7 @@ namespace VerificatorCod.Library
     {
         public static void Salveaza(List<Verificare> istoric, string cale)
         {
-            string json = JsonConvert.SerializeObject(istoric, Formatting.Indented);
+            string json = JsonConvert.SerializeObject(istoric, Formatting.Indented, new StringEnumConverter());
             File.WriteAllText(cale, json);
         }
 
