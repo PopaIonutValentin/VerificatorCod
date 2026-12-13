@@ -112,7 +112,14 @@ namespace VerificatorCod.App
         }
         private void meniuDeschide_Click(object sender, EventArgs e)
         {
-
+            OpenFileDialog dialogDeschide = new OpenFileDialog();
+            dialogDeschide.Filter = "Fisiere JavaScript (*.js)|*.js|Toate fisierele (*.*)|*.*";
+            if(dialogDeschide.ShowDialog() == DialogResult.OK)
+            {
+                string text = File.ReadAllText(dialogDeschide.FileName);
+                text = text.ReplaceLineEndings("\r\n");
+                casetaCod.Text = text;
+            }
         }
 
         private void meniuSalveazaRaport_Click(object sender, EventArgs e)
