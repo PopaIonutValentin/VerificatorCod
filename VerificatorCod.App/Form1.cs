@@ -21,16 +21,16 @@ namespace VerificatorCod.App
         {
             string cod = casetaCod.Text.ReplaceLineEndings("\n");
 
-            List <Problema> probleme = new List <Problema>();
+            List<Problema> probleme = new List<Problema>();
 
-            if(string.IsNullOrWhiteSpace(cod))
+            if (string.IsNullOrWhiteSpace(cod))
             {
                 MessageBox.Show("Introdu un cod JavaScript.", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 casetaCod.Focus();
                 return;
             }
 
-            if(cod.Length > 100000)
+            if (cod.Length > 100000)
             {
                 MessageBox.Show("Codul este prea lung (maxim 100000 de caractere).", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 casetaCod.Focus();
@@ -39,7 +39,7 @@ namespace VerificatorCod.App
 
             int contor = 0;
 
-            if(bifaConsoleLog.Checked)
+            if (bifaConsoleLog.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaConsoleLog(cod));
                 contor++;
@@ -70,7 +70,7 @@ namespace VerificatorCod.App
                 contor++;
             }
 
-            if(contor == 0)
+            if (contor == 0)
             {
                 MessageBox.Show("Bifeaza cel putin o regula.", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 bifaConsoleLog.Focus();
@@ -83,11 +83,11 @@ namespace VerificatorCod.App
             int numarErori = 0;
             int numarAvertismente = 0;
 
-            foreach(Problema problema in probleme)
+            foreach (Problema problema in probleme)
             {
                 listaProbleme.Items.Add(problema);
 
-                if(problema.Tip == TipProblema.Eroare)
+                if (problema.Tip == TipProblema.Eroare)
                 {
                     numarErori++;
                 }
@@ -97,7 +97,7 @@ namespace VerificatorCod.App
                 }
             }
 
-            if(probleme.Count == 0 )
+            if (probleme.Count == 0)
             {
                 etichetaSumar.Text = "Nicio problema gasita";
             }
@@ -109,6 +109,20 @@ namespace VerificatorCod.App
             istoric.Add(new Verificare(DateTime.Now, cod, probleme));
             ManagerIstoric.Salveaza(istoric, caleIstoric);
 
+        }
+        private void meniuDeschide_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void meniuSalveazaRaport_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void meniuIesire_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

@@ -38,6 +38,12 @@
             butonVerifica = new Button();
             etichetaSumar = new Label();
             listaProbleme = new ListBox();
+            menuStrip1 = new MenuStrip();
+            meniuFisier = new ToolStripMenuItem();
+            meniuDeschide = new ToolStripMenuItem();
+            meniuSalveazaRaport = new ToolStripMenuItem();
+            meniuIesire = new ToolStripMenuItem();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // casetaCod
@@ -152,6 +158,44 @@
             listaProbleme.Size = new Size(536, 612);
             listaProbleme.TabIndex = 10;
             // 
+            // menuStrip1
+            // 
+            menuStrip1.ImageScalingSize = new Size(32, 32);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { meniuFisier });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(1871, 42);
+            menuStrip1.TabIndex = 11;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // meniuFisier
+            // 
+            meniuFisier.DropDownItems.AddRange(new ToolStripItem[] { meniuDeschide, meniuSalveazaRaport, meniuIesire });
+            meniuFisier.Name = "meniuFisier";
+            meniuFisier.Size = new Size(89, 38);
+            meniuFisier.Text = "Fisier";
+            // 
+            // meniuDeschide
+            // 
+            meniuDeschide.Name = "meniuDeschide";
+            meniuDeschide.Size = new Size(359, 44);
+            meniuDeschide.Text = "Deschide fisier.js";
+            meniuDeschide.Click += meniuDeschide_Click;
+            // 
+            // meniuSalveazaRaport
+            // 
+            meniuSalveazaRaport.Name = "meniuSalveazaRaport";
+            meniuSalveazaRaport.Size = new Size(359, 44);
+            meniuSalveazaRaport.Text = "Salveaza raport";
+            meniuSalveazaRaport.Click += meniuSalveazaRaport_Click;
+            // 
+            // meniuIesire
+            // 
+            meniuIesire.Name = "meniuIesire";
+            meniuIesire.Size = new Size(359, 44);
+            meniuIesire.Text = "Iesire";
+            meniuIesire.Click += meniuIesire_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -167,10 +211,14 @@
             Controls.Add(bifaVar);
             Controls.Add(bifaConsoleLog);
             Controls.Add(casetaCod);
+            Controls.Add(menuStrip1);
             HelpButton = true;
+            MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Verificator cod JavaScript";
             Load += Form1_Load;
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -186,5 +234,10 @@
         private Button butonVerifica;
         private Label etichetaSumar;
         private ListBox listaProbleme;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem meniuFisier;
+        private ToolStripMenuItem meniuDeschide;
+        private ToolStripMenuItem meniuSalveazaRaport;
+        private ToolStripMenuItem meniuIesire;
     }
 }
