@@ -224,13 +224,13 @@ namespace VerificatorCod.Library
 
             List<char> parantezeDeschise = new List<char>();
             List<int> liniiDeschidere = new List<int>();
+            bool backtick = false;
 
             for (int i = 0; i < linii.Length; i++)
             {
                 string linie = linii[i];
                 bool ghilimele = false;
                 bool apostrof = false;
-                bool backtick = false;
 
                 for (int j = 0; j < linie.Length; j++)
                 {
