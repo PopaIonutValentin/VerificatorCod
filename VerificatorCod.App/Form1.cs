@@ -38,21 +38,22 @@ namespace VerificatorCod.App
                 return;
             }
 
+            string codFaraComentarii = RegulileJavaScript.ScoateComentariile(cod);
             int contor = 0;
 
             if (bifaConsoleLog.Checked)
             {
-                probleme.AddRange(RegulileJavaScript.VerificaConsoleLog(cod));
+                probleme.AddRange(RegulileJavaScript.VerificaConsoleLog(codFaraComentarii));
                 contor++;
             }
             if (bifaVar.Checked)
             {
-                probleme.AddRange(RegulileJavaScript.VerificaVar(cod));
+                probleme.AddRange(RegulileJavaScript.VerificaVar(codFaraComentarii));
                 contor++;
             }
             if (bifaEgal.Checked)
             {
-                probleme.AddRange(RegulileJavaScript.VerificaEgal(cod));
+                probleme.AddRange(RegulileJavaScript.VerificaEgal(codFaraComentarii));
                 contor++;
             }
             if (bifaComentarii.Checked)
@@ -62,12 +63,12 @@ namespace VerificatorCod.App
             }
             if (bifaGhilimele.Checked)
             {
-                probleme.AddRange(RegulileJavaScript.VerificaGhilimele(cod));
+                probleme.AddRange(RegulileJavaScript.VerificaGhilimele(codFaraComentarii));
                 contor++;
             }
             if (bifaParanteze.Checked)
             {
-                probleme.AddRange(RegulileJavaScript.VerificaParanteze(cod));
+                probleme.AddRange(RegulileJavaScript.VerificaParanteze(codFaraComentarii));
                 contor++;
             }
 
