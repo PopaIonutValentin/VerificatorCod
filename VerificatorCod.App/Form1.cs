@@ -1,3 +1,4 @@
+using System.Windows.Forms.Design;
 using VerificatorCod.Library;
 
 namespace VerificatorCod.App
@@ -124,6 +125,25 @@ namespace VerificatorCod.App
 
         private void meniuSalveazaRaport_Click(object sender, EventArgs e)
         {
+            if (dataInceput.Value.Date > dataSfarsit.Value.Date)
+            {
+                MessageBox.Show("Data de inceput trebuie sa fie inainte de data de sfarsit.", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            
+            
+            SaveFileDialog dialogSalveaza = new SaveFileDialog();
+            dialogSalveaza.Filter = "Fisier text (*.txt)|*.txt";
+            dialogSalveaza.FileName = "raport.txt";
+
+            if(dialogSalveaza.ShowDialog() == DialogResult.OK)
+            {
+                string raport = GeneratorRaport.GenereazaRaport(istoric, dataInceput.Value, dataSfarsit.Value);
+                File.WriteAllText(dialogSalveaza.FileName, raport);
+                MessageBox.Show("Raportul a fost salvat.", "Succes", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            }
+
 
         }
 

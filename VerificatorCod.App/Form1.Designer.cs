@@ -43,6 +43,10 @@
             meniuDeschide = new ToolStripMenuItem();
             meniuSalveazaRaport = new ToolStripMenuItem();
             meniuIesire = new ToolStripMenuItem();
+            dataInceput = new DateTimePicker();
+            dataSfarsit = new DateTimePicker();
+            label1 = new Label();
+            label2 = new Label();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -164,7 +168,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { meniuFisier });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1871, 42);
+            menuStrip1.Size = new Size(1871, 40);
             menuStrip1.TabIndex = 11;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -172,35 +176,73 @@
             // 
             meniuFisier.DropDownItems.AddRange(new ToolStripItem[] { meniuDeschide, meniuSalveazaRaport, meniuIesire });
             meniuFisier.Name = "meniuFisier";
-            meniuFisier.Size = new Size(89, 38);
+            meniuFisier.Size = new Size(89, 36);
             meniuFisier.Text = "Fisier";
             // 
             // meniuDeschide
             // 
             meniuDeschide.Name = "meniuDeschide";
-            meniuDeschide.Size = new Size(359, 44);
+            meniuDeschide.Size = new Size(324, 44);
             meniuDeschide.Text = "Deschide fisier.js";
             meniuDeschide.Click += meniuDeschide_Click;
             // 
             // meniuSalveazaRaport
             // 
             meniuSalveazaRaport.Name = "meniuSalveazaRaport";
-            meniuSalveazaRaport.Size = new Size(359, 44);
+            meniuSalveazaRaport.Size = new Size(324, 44);
             meniuSalveazaRaport.Text = "Salveaza raport";
             meniuSalveazaRaport.Click += meniuSalveazaRaport_Click;
             // 
             // meniuIesire
             // 
             meniuIesire.Name = "meniuIesire";
-            meniuIesire.Size = new Size(359, 44);
+            meniuIesire.Size = new Size(324, 44);
             meniuIesire.Text = "Iesire";
             meniuIesire.Click += meniuIesire_Click;
+            // 
+            // dataInceput
+            // 
+            dataInceput.Format = DateTimePickerFormat.Short;
+            dataInceput.Location = new Point(628, 625);
+            dataInceput.Name = "dataInceput";
+            dataInceput.Size = new Size(400, 39);
+            dataInceput.TabIndex = 12;
+            // 
+            // dataSfarsit
+            // 
+            dataSfarsit.Format = DateTimePickerFormat.Short;
+            dataSfarsit.Location = new Point(628, 730);
+            dataSfarsit.Name = "dataSfarsit";
+            dataSfarsit.Size = new Size(400, 39);
+            dataSfarsit.TabIndex = 13;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(628, 579);
+            label1.Name = "label1";
+            label1.Size = new Size(74, 32);
+            label1.TabIndex = 14;
+            label1.Text = "De la:";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(626, 691);
+            label2.Name = "label2";
+            label2.Size = new Size(94, 32);
+            label2.TabIndex = 15;
+            label2.Text = "Pana la:";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1871, 968);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(dataSfarsit);
+            Controls.Add(dataInceput);
             Controls.Add(listaProbleme);
             Controls.Add(etichetaSumar);
             Controls.Add(butonVerifica);
@@ -239,5 +281,9 @@
         private ToolStripMenuItem meniuDeschide;
         private ToolStripMenuItem meniuSalveazaRaport;
         private ToolStripMenuItem meniuIesire;
+        private DateTimePicker dataInceput;
+        private DateTimePicker dataSfarsit;
+        private Label label1;
+        private Label label2;
     }
 }
