@@ -39,7 +39,7 @@ namespace VerificatorCod.Library
             for (int i = 0; i < text.Length; i++)
             {
 
-                string[] cuvinte = text[i].Split(' ');
+                string[] cuvinte = text[i].Split(new char[] { ' ', '\t', '(', ';' });
 
                 for (int j = 0; j < cuvinte.Length; j++)
                 {
