@@ -314,5 +314,106 @@ namespace VerificatorCod.Library
 
             return probleme;
         }
+
+        public static string ScoateComentariile(string cod)
+        {
+            char[] caractere = cod.ToCharArray();
+
+            bool ghilimele = false;
+            bool apostrof = false;
+            bool backtick = false;
+            bool comentariuLinie = false;
+            bool comentariuBloc = false;
+
+            for (int i = 0; i < caractere.Length; i++)
+            {
+                char caracter = caractere[i];
+
+                if (comentariuLinie)
+                {
+                    if (caracter == '\n')
+                    {
+                        comentariuLinie = false;
+                    }
+                    else
+                    {
+                        caractere[i] = ' ';
+                    }
+                    continue;
+                }
+
+                if (comentariuBloc)
+                {
+                    if (caracter == '*' && i + 1 < caractere.Length && caractere[i + 1] == '/')
+                    {
+                        caractere[i] = ' ';
+                        caractere[i + 1] = ' ';
+                        comentariuBloc = false;
+                        i++;
+                    }
+                    else if (caracter != '\n')
+                    {
+                        caractere[i] = ' ';
+                    }
+                    continue;
+                }
+
+                if (caracter == '\n')
+                {
+                    ghilimele=false;
+                    apostrof=false;
+                    continue;
+                }
+
+                if(caracter == '\\' && (ghilimele ||  apostrof || backtick))
+                {
+                    i++;
+                    continue;
+                }
+
+                if (caracter == '"' && apostrof == false && backtick == false)
+                {
+                    ghilimele = !ghilimele;
+                    continue;
+                }
+
+                if (caracter == '\'' && ghilimele == false && backtick == false)
+                {
+                    apostrof = !apostrof;
+                    continue;
+                }
+
+                if (caracter == '`' && ghilimele == false && apostrof == false)
+                {
+                    backtick = !backtick;
+                    continue;
+                }
+
+                if (ghilimele || apostrof || backtick)
+                {
+                    continue;
+                }
+
+                if(caracter =='/' && i+1 < caractere.Length && caractere[i+1] =='/')
+                {
+                    comentariuLinie = true;
+                    caractere[i] = ' ';
+                    caractere[i + 1] = ' ';
+                    i++;
+                    continue;
+                }
+
+                if (caracter == '/' && i+1 < caractere.Length && caractere[i+1] == '*')
+                {
+                    comentariuBloc = true;
+                    caractere[i] = ' ';
+                    caractere[i + 1] = ' ';
+                    i++;
+                }
+
+            }
+
+            return new string(caractere);
+        }
     }
 }
