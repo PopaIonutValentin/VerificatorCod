@@ -58,13 +58,13 @@ namespace VerificatorCod.Library
         {
             string[] linii = cod.Split('\n');
             List<Problema> probleme = new List<Problema>();
+            bool backtick = false;
 
             for (int i = 0; i < linii.Length; i++)
             {
                 string linie = linii[i];
                 bool ghilimele = false;
                 bool apostrof = false;
-                bool backtick = false;
 
                 for (int j = 0; j < linie.Length; j++)
                 {
