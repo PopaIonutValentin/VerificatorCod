@@ -137,34 +137,74 @@ namespace VerificatorCod.Library
             string[] linii = cod.Split('\n');
 
             bool comentarii = false;
-
-            int contor = 0;
+            int linieComentariu = 0;
+            bool backtick = false;
 
             for (int i = 0; i < linii.Length; i++)
             {
                 string linie = linii[i];
+                bool ghilimele = false;
+                bool apostrof = false;
 
 
                 for (int j = 0; j < linie.Length - 1; j++)
                 {
-                   
-                    if (linie[j] == '/' && linie[j + 1] == '*')
+                   if (comentarii)
+                   {
+                        if (linie[j] == '*' && j+1 < linie.Length &&  linie[j+1] == '/')
+                        {
+                            comentarii = false;
+                            j++;
+                        }
+                        continue;
+                   }
+
+                    if (linie[j] == '\\' && (ghilimele || apostrof || backtick))
+                    {
+                        j++;
+                        continue;
+                    }
+
+                    if (linie[j] == '"' && apostrof == false && backtick == false)
+                    {
+                        ghilimele = !ghilimele;
+                        continue;
+                    }
+
+                    if (linie[j] == '\'' && ghilimele == false && backtick == false)
+                    {
+                        apostrof = !apostrof;
+                        continue;
+                    }
+
+                    if(linie[j] == '`' && ghilimele == false && apostrof == false)
+                    {
+                        backtick = !backtick;
+                        continue;
+                    }
+
+                    if (ghilimele || apostrof || backtick)
+                    {
+                        continue;
+                    }
+
+                    if (linie[j] == '/' && j + 1 < linie.Length && linie[j + 1] == '/')
+                    {
+                        break;
+                    }
+
+                    if (linie[j] == '/' &&  j + 1 < linie.Length && linie[j+1] == '*')
                     {
                         comentarii = true;
-                        contor = i;
-
-                    }
-                    if (linie[j] == '*' && linie[j + 1] == '/')
-                    {
-                        comentarii = false;
-
+                        linieComentariu = i + 1;
+                        j++;
                     }
                 }
             }
 
             if (comentarii)
             {
-                probleme.Add(new Problema(contor + 1, TipProblema.Eroare, "inchide comentariu ", "RegulaComentariului"));
+                probleme.Add(new Problema(linieComentariu, TipProblema.Eroare, "inchide comentariu ", "RegulaComentariului"));
             }
 
             return probleme;
