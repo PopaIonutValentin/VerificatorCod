@@ -147,7 +147,7 @@ namespace VerificatorCod.Library
                 bool apostrof = false;
 
 
-                for (int j = 0; j < linie.Length - 1; j++)
+                for (int j = 0; j < linie.Length; j++)
                 {
                    if (comentarii)
                    {
@@ -204,7 +204,7 @@ namespace VerificatorCod.Library
 
             if (comentarii)
             {
-                probleme.Add(new Problema(linieComentariu, TipProblema.Eroare, "inchide comentariu ", "RegulaComentariului"));
+                probleme.Add(new Problema(linieComentariu, TipProblema.Eroare, "inchide comentariul", "RegulaComentariului"));
             }
 
             return probleme;
@@ -466,6 +466,66 @@ namespace VerificatorCod.Library
                     i++;
                 }
 
+            }
+
+            return new string(caractere);
+        }
+
+        public static string ScoateSirurile(string cod)
+        {
+            char[] caractere = cod.ToCharArray();
+
+            bool ghilimele = false;
+            bool apostrof = false;
+            bool backtick = false;
+
+            for (int i = 0; i < caractere.Length; i++)
+            {
+                char caracter = caractere[i];
+
+                if (caracter == '\n')
+                {
+                    ghilimele = false;
+                    apostrof = false;
+                    continue;
+                }
+
+                if (caracter == '\\' && (ghilimele || apostrof || backtick))
+                {
+                    caractere[i] = ' ';
+                    if (i + 1 < caractere.Length && caractere[i + 1] != '\n')
+                    {
+                        caractere[i + 1] = ' ';
+                    }
+                    i++;
+                    continue;
+                }
+
+                if (caracter == '"' && apostrof == false && backtick == false)
+                {
+                    ghilimele = !ghilimele;
+                    caractere[i] = ' ';
+                    continue;
+                }
+
+                if (caracter == '\'' && ghilimele == false && backtick == false)
+                {
+                    apostrof = !apostrof;
+                    caractere[i] = ' ';
+                    continue;
+                }
+
+                if (caracter == '`' && ghilimele == false && apostrof == false)
+                {
+                    backtick = !backtick;
+                    caractere[i] = ' ';
+                    continue;
+                }
+
+                if (ghilimele || apostrof || backtick)
+                {
+                    caractere[i] = ' ';
+                }
             }
 
             return new string(caractere);
