@@ -81,33 +81,31 @@ namespace VerificatorCod.App
             }
 
             probleme.Sort((prima, aDoua) => prima.NumarLinie.CompareTo(aDoua.NumarLinie));
-            listaProbleme.Items.Clear();
+
+            tabelProbleme.Rows.Clear();
 
             int numarErori = 0;
             int numarAvertismente = 0;
 
             foreach (Problema problema in probleme)
             {
-                listaProbleme.Items.Add(problema);
+                int indexRand = tabelProbleme.Rows.Add(problema.Tip, problema.NumarLinie, problema.Mesaj, problema.NumeRegula);
 
-                if (problema.Tip == TipProblema.Eroare)
+                if(problema.Tip == TipProblema.Eroare)
                 {
                     numarErori++;
+                    tabelProbleme.Rows[indexRand].DefaultCellStyle.ForeColor = Color.DarkRed;
                 }
                 else
                 {
                     numarAvertismente++;
+                    tabelProbleme.Rows[indexRand].DefaultCellStyle.ForeColor = Color.SaddleBrown;
+
                 }
             }
 
-            if (probleme.Count == 0)
-            {
-                etichetaSumar.Text = "Nicio problema gasita";
-            }
-            else
-            {
-                etichetaSumar.Text = $"{numarErori} erori, {numarAvertismente} avertismente";
-            }
+            etichetaErori.Text = $"{numarErori} erori";
+            etichetaAvertismente.Text = $"{numarAvertismente} avertismente";
 
             istoric.Add(new Verificare(DateTime.Now, cod, probleme));
             ManagerIstoric.Salveaza(istoric, caleIstoric);
@@ -155,6 +153,16 @@ namespace VerificatorCod.App
         }
 
         private void statusStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
+
+        private void tabelReguli_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label5_Click(object sender, EventArgs e)
         {
 
         }
