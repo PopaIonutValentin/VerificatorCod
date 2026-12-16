@@ -16,6 +16,7 @@ namespace VerificatorCod.App
         private void Form1_Load(object sender, EventArgs e)
         {
             istoric = ManagerIstoric.Incarca(caleIstoric);
+            ActualizeazaIstoric();
         }
 
         private void butonVerifica_Click(object sender, EventArgs e)
@@ -110,7 +111,47 @@ namespace VerificatorCod.App
             istoric.Add(new Verificare(DateTime.Now, cod, probleme));
             ManagerIstoric.Salveaza(istoric, caleIstoric);
 
+            ActualizeazaIstoric();
         }
+
+        private void ActualizeazaIstoric()
+        {
+            tabelIstoric.Rows.Clear();
+
+            for (int i = istoric.Count - 1; i >= 0; i--)
+            {
+                Verificare verificare = istoric[i];
+                int numarErori = 0;
+                int numarAvertismente = 0;
+
+                foreach (Problema problema in verificare.Probleme)
+                {
+                    if (problema.Tip == TipProblema.Eroare)
+                    {
+                        numarErori++;
+                    }
+                    else
+                    {
+                        numarAvertismente++;
+                    }
+                }
+                tabelIstoric.Rows.Add(verificare.Data.ToString("dd.MM.yyyy HH:mm"), numarErori, numarAvertismente);
+            }
+            tabIstoric.Text = $"Istoric si raport ({istoric.Count})";
+            ActualizeazaPrevizualizare();
+        }
+
+        private void ActualizeazaPrevizualizare()
+        {
+            if (dataInceput.Value.Date > dataSfarsit.Value.Date)
+            {
+                casetaPrevizualizare.Text = "Data de inceput trebuie sa fie inainte de data de sfarsit.";
+                return;
+            }
+
+            casetaPrevizualizare.Text = GeneratorRaport.GenereazaRaport(istoric, dataInceput.Value, dataSfarsit.Value);
+        }
+
         private void meniuDeschide_Click(object sender, EventArgs e)
         {
             OpenFileDialog dialogDeschide = new OpenFileDialog();
@@ -170,6 +211,11 @@ namespace VerificatorCod.App
         private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void PerioadaSchimbata(object sender, EventArgs e)
+        {
+            ActualizeazaPrevizualizare();
         }
     }
 }

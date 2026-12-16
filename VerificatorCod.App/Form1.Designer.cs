@@ -64,13 +64,19 @@
             etichetaTitluReguli = new Label();
             tabIstoric = new TabPage();
             splitIstoric = new SplitContainer();
+            tabelIstoric = new DataGridView();
+            coloanaIstoricData = new DataGridViewTextBoxColumn();
+            coloanaIstoricErori = new DataGridViewTextBoxColumn();
+            coloanaIstoricAvertismente = new DataGridViewTextBoxColumn();
             panouPerioada = new Panel();
-            etichetaTitluPerioada = new Label();
-            etichetaDeLa = new Label();
-            dataInceput = new DateTimePicker();
-            etichetaPanaLa = new Label();
-            dataSfarsit = new DateTimePicker();
             butonSalveazaRaport = new Button();
+            dataSfarsit = new DateTimePicker();
+            etichetaPanaLa = new Label();
+            dataInceput = new DateTimePicker();
+            etichetaDeLa = new Label();
+            etichetaTitluPerioada = new Label();
+            casetaPrevizualizare = new TextBox();
+            etichetaTitluPrevizualizare = new Label();
             menuStrip1.SuspendLayout();
             baraStatus.SuspendLayout();
             panouActiuni.SuspendLayout();
@@ -88,7 +94,9 @@
             tabIstoric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitIstoric).BeginInit();
             splitIstoric.Panel1.SuspendLayout();
+            splitIstoric.Panel2.SuspendLayout();
             splitIstoric.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)tabelIstoric).BeginInit();
             panouPerioada.SuspendLayout();
             SuspendLayout();
             // 
@@ -482,11 +490,56 @@
             // 
             // splitIstoric.Panel1
             // 
+            splitIstoric.Panel1.Controls.Add(tabelIstoric);
             splitIstoric.Panel1.Controls.Add(panouPerioada);
             splitIstoric.Panel1.Paint += splitContainer1_Panel1_Paint;
+            // 
+            // splitIstoric.Panel2
+            // 
+            splitIstoric.Panel2.Controls.Add(casetaPrevizualizare);
+            splitIstoric.Panel2.Controls.Add(etichetaTitluPrevizualizare);
             splitIstoric.Size = new Size(1849, 770);
             splitIstoric.SplitterDistance = 662;
             splitIstoric.TabIndex = 0;
+            // 
+            // tabelIstoric
+            // 
+            tabelIstoric.AllowUserToAddRows = false;
+            tabelIstoric.AllowUserToDeleteRows = false;
+            tabelIstoric.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            tabelIstoric.BackgroundColor = Color.White;
+            tabelIstoric.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            tabelIstoric.Columns.AddRange(new DataGridViewColumn[] { coloanaIstoricData, coloanaIstoricErori, coloanaIstoricAvertismente });
+            tabelIstoric.Dock = DockStyle.Fill;
+            tabelIstoric.Location = new Point(0, 210);
+            tabelIstoric.Name = "tabelIstoric";
+            tabelIstoric.ReadOnly = true;
+            tabelIstoric.RowHeadersVisible = false;
+            tabelIstoric.RowHeadersWidth = 82;
+            tabelIstoric.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            tabelIstoric.Size = new Size(662, 560);
+            tabelIstoric.TabIndex = 1;
+            // 
+            // coloanaIstoricData
+            // 
+            coloanaIstoricData.HeaderText = "Data";
+            coloanaIstoricData.MinimumWidth = 10;
+            coloanaIstoricData.Name = "coloanaIstoricData";
+            coloanaIstoricData.ReadOnly = true;
+            // 
+            // coloanaIstoricErori
+            // 
+            coloanaIstoricErori.HeaderText = "Erori";
+            coloanaIstoricErori.MinimumWidth = 10;
+            coloanaIstoricErori.Name = "coloanaIstoricErori";
+            coloanaIstoricErori.ReadOnly = true;
+            // 
+            // coloanaIstoricAvertismente
+            // 
+            coloanaIstoricAvertismente.HeaderText = "Avertismente";
+            coloanaIstoricAvertismente.MinimumWidth = 10;
+            coloanaIstoricAvertismente.Name = "coloanaIstoricAvertismente";
+            coloanaIstoricAvertismente.ReadOnly = true;
             // 
             // panouPerioada
             // 
@@ -504,51 +557,6 @@
             panouPerioada.Size = new Size(662, 210);
             panouPerioada.TabIndex = 0;
             // 
-            // etichetaTitluPerioada
-            // 
-            etichetaTitluPerioada.AutoSize = true;
-            etichetaTitluPerioada.Dock = DockStyle.Top;
-            etichetaTitluPerioada.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            etichetaTitluPerioada.Location = new Point(10, 10);
-            etichetaTitluPerioada.Name = "etichetaTitluPerioada";
-            etichetaTitluPerioada.Size = new Size(341, 32);
-            etichetaTitluPerioada.TabIndex = 0;
-            etichetaTitluPerioada.Text = "Generare raport pe perioada";
-            // 
-            // etichetaDeLa
-            // 
-            etichetaDeLa.AutoSize = true;
-            etichetaDeLa.Location = new Point(15, 55);
-            etichetaDeLa.Name = "etichetaDeLa";
-            etichetaDeLa.Size = new Size(74, 32);
-            etichetaDeLa.TabIndex = 15;
-            etichetaDeLa.Text = "De la:";
-            // 
-            // dataInceput
-            // 
-            dataInceput.Format = DateTimePickerFormat.Short;
-            dataInceput.Location = new Point(15, 90);
-            dataInceput.Name = "dataInceput";
-            dataInceput.Size = new Size(300, 39);
-            dataInceput.TabIndex = 16;
-            // 
-            // etichetaPanaLa
-            // 
-            etichetaPanaLa.AutoSize = true;
-            etichetaPanaLa.Location = new Point(340, 55);
-            etichetaPanaLa.Name = "etichetaPanaLa";
-            etichetaPanaLa.Size = new Size(94, 32);
-            etichetaPanaLa.TabIndex = 17;
-            etichetaPanaLa.Text = "Pana la:";
-            // 
-            // dataSfarsit
-            // 
-            dataSfarsit.Format = DateTimePickerFormat.Short;
-            dataSfarsit.Location = new Point(340, 90);
-            dataSfarsit.Name = "dataSfarsit";
-            dataSfarsit.Size = new Size(300, 39);
-            dataSfarsit.TabIndex = 18;
-            // 
             // butonSalveazaRaport
             // 
             butonSalveazaRaport.BackColor = Color.RoyalBlue;
@@ -563,6 +571,77 @@
             butonSalveazaRaport.Text = "Salveaza raport (.txt)";
             butonSalveazaRaport.UseVisualStyleBackColor = false;
             butonSalveazaRaport.Click += meniuSalveazaRaport_Click;
+            // 
+            // dataSfarsit
+            // 
+            dataSfarsit.Format = DateTimePickerFormat.Short;
+            dataSfarsit.Location = new Point(340, 90);
+            dataSfarsit.Name = "dataSfarsit";
+            dataSfarsit.Size = new Size(300, 39);
+            dataSfarsit.TabIndex = 18;
+            dataSfarsit.ValueChanged += PerioadaSchimbata;
+            // 
+            // etichetaPanaLa
+            // 
+            etichetaPanaLa.AutoSize = true;
+            etichetaPanaLa.Location = new Point(340, 55);
+            etichetaPanaLa.Name = "etichetaPanaLa";
+            etichetaPanaLa.Size = new Size(94, 32);
+            etichetaPanaLa.TabIndex = 17;
+            etichetaPanaLa.Text = "Pana la:";
+            // 
+            // dataInceput
+            // 
+            dataInceput.Format = DateTimePickerFormat.Short;
+            dataInceput.Location = new Point(15, 90);
+            dataInceput.Name = "dataInceput";
+            dataInceput.Size = new Size(300, 39);
+            dataInceput.TabIndex = 16;
+            dataInceput.ValueChanged += PerioadaSchimbata;
+            // 
+            // etichetaDeLa
+            // 
+            etichetaDeLa.AutoSize = true;
+            etichetaDeLa.Location = new Point(15, 55);
+            etichetaDeLa.Name = "etichetaDeLa";
+            etichetaDeLa.Size = new Size(74, 32);
+            etichetaDeLa.TabIndex = 15;
+            etichetaDeLa.Text = "De la:";
+            // 
+            // etichetaTitluPerioada
+            // 
+            etichetaTitluPerioada.AutoSize = true;
+            etichetaTitluPerioada.Dock = DockStyle.Top;
+            etichetaTitluPerioada.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            etichetaTitluPerioada.Location = new Point(10, 10);
+            etichetaTitluPerioada.Name = "etichetaTitluPerioada";
+            etichetaTitluPerioada.Size = new Size(341, 32);
+            etichetaTitluPerioada.TabIndex = 0;
+            etichetaTitluPerioada.Text = "Generare raport pe perioada";
+            // 
+            // casetaPrevizualizare
+            // 
+            casetaPrevizualizare.BackColor = Color.White;
+            casetaPrevizualizare.Dock = DockStyle.Fill;
+            casetaPrevizualizare.Font = new Font("Consolas", 9F);
+            casetaPrevizualizare.Location = new Point(0, 32);
+            casetaPrevizualizare.Multiline = true;
+            casetaPrevizualizare.Name = "casetaPrevizualizare";
+            casetaPrevizualizare.ReadOnly = true;
+            casetaPrevizualizare.ScrollBars = ScrollBars.Vertical;
+            casetaPrevizualizare.Size = new Size(1183, 738);
+            casetaPrevizualizare.TabIndex = 1;
+            // 
+            // etichetaTitluPrevizualizare
+            // 
+            etichetaTitluPrevizualizare.AutoSize = true;
+            etichetaTitluPrevizualizare.Dock = DockStyle.Top;
+            etichetaTitluPrevizualizare.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            etichetaTitluPrevizualizare.Location = new Point(0, 0);
+            etichetaTitluPrevizualizare.Name = "etichetaTitluPrevizualizare";
+            etichetaTitluPrevizualizare.Size = new Size(254, 32);
+            etichetaTitluPrevizualizare.TabIndex = 0;
+            etichetaTitluPrevizualizare.Text = "Previzualizare raport";
             // 
             // Form1
             // 
@@ -600,8 +679,11 @@
             tabelReguli.PerformLayout();
             tabIstoric.ResumeLayout(false);
             splitIstoric.Panel1.ResumeLayout(false);
+            splitIstoric.Panel2.ResumeLayout(false);
+            splitIstoric.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitIstoric).EndInit();
             splitIstoric.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)tabelIstoric).EndInit();
             panouPerioada.ResumeLayout(false);
             panouPerioada.PerformLayout();
             ResumeLayout(false);
@@ -652,5 +734,11 @@
         private Label etichetaPanaLa;
         private DateTimePicker dataInceput;
         private Button butonSalveazaRaport;
+        private DataGridView tabelIstoric;
+        private DataGridViewTextBoxColumn coloanaIstoricData;
+        private DataGridViewTextBoxColumn coloanaIstoricErori;
+        private DataGridViewTextBoxColumn coloanaIstoricAvertismente;
+        private TextBox casetaPrevizualizare;
+        private Label etichetaTitluPrevizualizare;
     }
 }
