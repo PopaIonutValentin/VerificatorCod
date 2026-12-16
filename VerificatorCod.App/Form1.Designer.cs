@@ -47,7 +47,17 @@
             dataSfarsit = new DateTimePicker();
             label1 = new Label();
             label2 = new Label();
+            baraStatus = new StatusStrip();
+            etichetaStatusFisier = new ToolStripStatusLabel();
+            etichetaStatusLinie = new ToolStripStatusLabel();
+            etichetaStatusCaractere = new ToolStripStatusLabel();
+            panouActiuni = new Panel();
+            tabControlPrincipal = new TabControl();
+            tabVerificare = new TabPage();
+            tabIstoric = new TabPage();
             menuStrip1.SuspendLayout();
+            baraStatus.SuspendLayout();
+            tabControlPrincipal.SuspendLayout();
             SuspendLayout();
             // 
             // casetaCod
@@ -234,11 +244,83 @@
             label2.TabIndex = 15;
             label2.Text = "Pana la:";
             // 
+            // baraStatus
+            // 
+            baraStatus.ImageScalingSize = new Size(32, 32);
+            baraStatus.Items.AddRange(new ToolStripItem[] { etichetaStatusFisier, etichetaStatusLinie, etichetaStatusCaractere });
+            baraStatus.Location = new Point(0, 926);
+            baraStatus.Name = "baraStatus";
+            baraStatus.Size = new Size(1871, 42);
+            baraStatus.TabIndex = 16;
+            baraStatus.Text = "statusStrip1";
+            baraStatus.ItemClicked += statusStrip1_ItemClicked;
+            // 
+            // etichetaStatusFisier
+            // 
+            etichetaStatusFisier.Name = "etichetaStatusFisier";
+            etichetaStatusFisier.Size = new Size(169, 32);
+            etichetaStatusFisier.Text = "Fisier: cod nou";
+            // 
+            // etichetaStatusLinie
+            // 
+            etichetaStatusLinie.Name = "etichetaStatusLinie";
+            etichetaStatusLinie.Size = new Size(83, 32);
+            etichetaStatusLinie.Text = "Linia 1";
+            // 
+            // etichetaStatusCaractere
+            // 
+            etichetaStatusCaractere.Name = "etichetaStatusCaractere";
+            etichetaStatusCaractere.Size = new Size(240, 32);
+            etichetaStatusCaractere.Text = "Caractere: 0 / 100000";
+            // 
+            // panouActiuni
+            // 
+            panouActiuni.BackColor = Color.White;
+            panouActiuni.Dock = DockStyle.Top;
+            panouActiuni.Location = new Point(0, 40);
+            panouActiuni.Name = "panouActiuni";
+            panouActiuni.Size = new Size(1871, 56);
+            panouActiuni.TabIndex = 17;
+            // 
+            // tabControlPrincipal
+            // 
+            tabControlPrincipal.Controls.Add(tabVerificare);
+            tabControlPrincipal.Controls.Add(tabIstoric);
+            tabControlPrincipal.Dock = DockStyle.Fill;
+            tabControlPrincipal.Location = new Point(0, 96);
+            tabControlPrincipal.Name = "tabControlPrincipal";
+            tabControlPrincipal.SelectedIndex = 0;
+            tabControlPrincipal.Size = new Size(1871, 830);
+            tabControlPrincipal.TabIndex = 18;
+            // 
+            // tabVerificare
+            // 
+            tabVerificare.Location = new Point(8, 46);
+            tabVerificare.Name = "tabVerificare";
+            tabVerificare.Padding = new Padding(3);
+            tabVerificare.Size = new Size(1855, 776);
+            tabVerificare.TabIndex = 0;
+            tabVerificare.Text = "Verificare";
+            tabVerificare.UseVisualStyleBackColor = true;
+            // 
+            // tabIstoric
+            // 
+            tabIstoric.Location = new Point(8, 46);
+            tabIstoric.Name = "tabIstoric";
+            tabIstoric.Padding = new Padding(3);
+            tabIstoric.Size = new Size(1855, 776);
+            tabIstoric.TabIndex = 1;
+            tabIstoric.Text = "Istoric si raport";
+            tabIstoric.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1871, 968);
+            Controls.Add(tabControlPrincipal);
+            Controls.Add(panouActiuni);
+            Controls.Add(baraStatus);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(dataSfarsit);
@@ -261,6 +343,9 @@
             Load += Form1_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            baraStatus.ResumeLayout(false);
+            baraStatus.PerformLayout();
+            tabControlPrincipal.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -285,5 +370,13 @@
         private DateTimePicker dataSfarsit;
         private Label label1;
         private Label label2;
+        private StatusStrip baraStatus;
+        private ToolStripStatusLabel etichetaStatusFisier;
+        private ToolStripStatusLabel etichetaStatusLinie;
+        private ToolStripStatusLabel etichetaStatusCaractere;
+        private Panel panouActiuni;
+        private TabControl tabControlPrincipal;
+        private TabPage tabVerificare;
+        private TabPage tabIstoric;
     }
 }

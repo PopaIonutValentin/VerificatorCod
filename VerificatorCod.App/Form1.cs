@@ -117,7 +117,7 @@ namespace VerificatorCod.App
         {
             OpenFileDialog dialogDeschide = new OpenFileDialog();
             dialogDeschide.Filter = "Fisiere JavaScript (*.js)|*.js|Toate fisierele (*.*)|*.*";
-            if(dialogDeschide.ShowDialog() == DialogResult.OK)
+            if (dialogDeschide.ShowDialog() == DialogResult.OK)
             {
                 string text = File.ReadAllText(dialogDeschide.FileName);
                 text = text.ReplaceLineEndings("\r\n");
@@ -132,13 +132,13 @@ namespace VerificatorCod.App
                 MessageBox.Show("Data de inceput trebuie sa fie inainte de data de sfarsit.", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            
-            
+
+
             SaveFileDialog dialogSalveaza = new SaveFileDialog();
             dialogSalveaza.Filter = "Fisier text (*.txt)|*.txt";
             dialogSalveaza.FileName = "raport.txt";
 
-            if(dialogSalveaza.ShowDialog() == DialogResult.OK)
+            if (dialogSalveaza.ShowDialog() == DialogResult.OK)
             {
                 string raport = GeneratorRaport.GenereazaRaport(istoric, dataInceput.Value, dataSfarsit.Value);
                 File.WriteAllText(dialogSalveaza.FileName, raport);
@@ -152,6 +152,11 @@ namespace VerificatorCod.App
         private void meniuIesire_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void statusStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
         }
     }
 }
