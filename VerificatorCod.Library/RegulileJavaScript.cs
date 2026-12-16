@@ -178,6 +178,8 @@ namespace VerificatorCod.Library
 
             bool ghilimele = false;
             bool apostrof = false;
+            bool backtick = false;
+            int linieBacktick = 0;
 
             for (int i = 0; i < linii.Length; i++)
             {
@@ -185,19 +187,27 @@ namespace VerificatorCod.Library
                 string linie = linii[i].TrimEnd('\r');
                 for (int j = 0; j < linie.Length; j++)
                 {
-                    if (linie[j] == '\\' && (ghilimele || apostrof))
+                    if (linie[j] == '\\' && (ghilimele || apostrof || backtick))
                     {
                         j++;
                         continue;
                     }
 
-                    if (linie[j] == '"' && apostrof == false)
+                    if (linie[j] == '"' && apostrof == false && backtick == false)
                     {
                         ghilimele = !ghilimele;
                     }
-                    if(linie[j] == '\'' && ghilimele == false)
+                    if(linie[j] == '\'' && ghilimele == false && backtick == false)
                     {
                         apostrof = !apostrof;
+                    }
+                    if (linie[j] == '`' &&  ghilimele == false &&  apostrof == false)
+                    {
+                        backtick = !backtick;
+                        if(backtick)
+                        {
+                            linieBacktick = i + 1;
+                        }
                     }
 
                 }
@@ -211,6 +221,11 @@ namespace VerificatorCod.Library
                     apostrof = false;
                     probleme.Add(new Problema(i + 1, TipProblema.Eroare, "inchide apostroful", "RegulaGhilimele"));
                 }
+            }
+
+            if(backtick)
+            {
+                probleme.Add(new Problema(linieBacktick, TipProblema.Eroare, "inchide backtick-ul", "RegulaGhilimele"));
             }
 
             return probleme;
