@@ -91,7 +91,7 @@ namespace VerificatorCod.App
             {
                 int indexRand = tabelProbleme.Rows.Add(problema.Tip, problema.NumarLinie, problema.Mesaj, problema.NumeRegula);
 
-                if(problema.Tip == TipProblema.Eroare)
+                if (problema.Tip == TipProblema.Eroare)
                 {
                     numarErori++;
                     tabelProbleme.Rows[indexRand].DefaultCellStyle.ForeColor = Color.DarkRed;
@@ -163,6 +163,11 @@ namespace VerificatorCod.App
         }
 
         private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
         {
 
         }

@@ -33,10 +33,6 @@
             meniuDeschide = new ToolStripMenuItem();
             meniuSalveazaRaport = new ToolStripMenuItem();
             meniuIesire = new ToolStripMenuItem();
-            dataInceput = new DateTimePicker();
-            dataSfarsit = new DateTimePicker();
-            label1 = new Label();
-            label2 = new Label();
             baraStatus = new StatusStrip();
             etichetaStatusFisier = new ToolStripStatusLabel();
             etichetaStatusLinie = new ToolStripStatusLabel();
@@ -67,6 +63,14 @@
             bifaGhilimele = new CheckBox();
             etichetaTitluReguli = new Label();
             tabIstoric = new TabPage();
+            splitIstoric = new SplitContainer();
+            panouPerioada = new Panel();
+            etichetaTitluPerioada = new Label();
+            etichetaDeLa = new Label();
+            dataInceput = new DateTimePicker();
+            etichetaPanaLa = new Label();
+            dataSfarsit = new DateTimePicker();
+            butonSalveazaRaport = new Button();
             menuStrip1.SuspendLayout();
             baraStatus.SuspendLayout();
             panouActiuni.SuspendLayout();
@@ -81,6 +85,11 @@
             panouAntetRezultate.SuspendLayout();
             panouReguli.SuspendLayout();
             tabelReguli.SuspendLayout();
+            tabIstoric.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitIstoric).BeginInit();
+            splitIstoric.Panel1.SuspendLayout();
+            splitIstoric.SuspendLayout();
+            panouPerioada.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
@@ -120,40 +129,6 @@
             meniuIesire.Size = new Size(324, 44);
             meniuIesire.Text = "Iesire";
             meniuIesire.Click += meniuIesire_Click;
-            // 
-            // dataInceput
-            // 
-            dataInceput.Format = DateTimePickerFormat.Short;
-            dataInceput.Location = new Point(628, 625);
-            dataInceput.Name = "dataInceput";
-            dataInceput.Size = new Size(400, 39);
-            dataInceput.TabIndex = 12;
-            // 
-            // dataSfarsit
-            // 
-            dataSfarsit.Format = DateTimePickerFormat.Short;
-            dataSfarsit.Location = new Point(628, 730);
-            dataSfarsit.Name = "dataSfarsit";
-            dataSfarsit.Size = new Size(400, 39);
-            dataSfarsit.TabIndex = 13;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(628, 579);
-            label1.Name = "label1";
-            label1.Size = new Size(74, 32);
-            label1.TabIndex = 14;
-            label1.Text = "De la:";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(626, 691);
-            label2.Name = "label2";
-            label2.Size = new Size(94, 32);
-            label2.TabIndex = 15;
-            label2.Text = "Pana la:";
             // 
             // baraStatus
             // 
@@ -490,6 +465,7 @@
             // 
             // tabIstoric
             // 
+            tabIstoric.Controls.Add(splitIstoric);
             tabIstoric.Location = new Point(8, 46);
             tabIstoric.Name = "tabIstoric";
             tabIstoric.Padding = new Padding(3);
@@ -497,6 +473,96 @@
             tabIstoric.TabIndex = 1;
             tabIstoric.Text = "Istoric si raport";
             tabIstoric.UseVisualStyleBackColor = true;
+            // 
+            // splitIstoric
+            // 
+            splitIstoric.Dock = DockStyle.Fill;
+            splitIstoric.Location = new Point(3, 3);
+            splitIstoric.Name = "splitIstoric";
+            // 
+            // splitIstoric.Panel1
+            // 
+            splitIstoric.Panel1.Controls.Add(panouPerioada);
+            splitIstoric.Panel1.Paint += splitContainer1_Panel1_Paint;
+            splitIstoric.Size = new Size(1849, 770);
+            splitIstoric.SplitterDistance = 662;
+            splitIstoric.TabIndex = 0;
+            // 
+            // panouPerioada
+            // 
+            panouPerioada.BackColor = Color.White;
+            panouPerioada.Controls.Add(butonSalveazaRaport);
+            panouPerioada.Controls.Add(dataSfarsit);
+            panouPerioada.Controls.Add(etichetaPanaLa);
+            panouPerioada.Controls.Add(dataInceput);
+            panouPerioada.Controls.Add(etichetaDeLa);
+            panouPerioada.Controls.Add(etichetaTitluPerioada);
+            panouPerioada.Dock = DockStyle.Top;
+            panouPerioada.Location = new Point(0, 0);
+            panouPerioada.Name = "panouPerioada";
+            panouPerioada.Padding = new Padding(10);
+            panouPerioada.Size = new Size(662, 210);
+            panouPerioada.TabIndex = 0;
+            // 
+            // etichetaTitluPerioada
+            // 
+            etichetaTitluPerioada.AutoSize = true;
+            etichetaTitluPerioada.Dock = DockStyle.Top;
+            etichetaTitluPerioada.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            etichetaTitluPerioada.Location = new Point(10, 10);
+            etichetaTitluPerioada.Name = "etichetaTitluPerioada";
+            etichetaTitluPerioada.Size = new Size(341, 32);
+            etichetaTitluPerioada.TabIndex = 0;
+            etichetaTitluPerioada.Text = "Generare raport pe perioada";
+            // 
+            // etichetaDeLa
+            // 
+            etichetaDeLa.AutoSize = true;
+            etichetaDeLa.Location = new Point(15, 55);
+            etichetaDeLa.Name = "etichetaDeLa";
+            etichetaDeLa.Size = new Size(74, 32);
+            etichetaDeLa.TabIndex = 15;
+            etichetaDeLa.Text = "De la:";
+            // 
+            // dataInceput
+            // 
+            dataInceput.Format = DateTimePickerFormat.Short;
+            dataInceput.Location = new Point(15, 90);
+            dataInceput.Name = "dataInceput";
+            dataInceput.Size = new Size(300, 39);
+            dataInceput.TabIndex = 16;
+            // 
+            // etichetaPanaLa
+            // 
+            etichetaPanaLa.AutoSize = true;
+            etichetaPanaLa.Location = new Point(340, 55);
+            etichetaPanaLa.Name = "etichetaPanaLa";
+            etichetaPanaLa.Size = new Size(94, 32);
+            etichetaPanaLa.TabIndex = 17;
+            etichetaPanaLa.Text = "Pana la:";
+            // 
+            // dataSfarsit
+            // 
+            dataSfarsit.Format = DateTimePickerFormat.Short;
+            dataSfarsit.Location = new Point(340, 90);
+            dataSfarsit.Name = "dataSfarsit";
+            dataSfarsit.Size = new Size(300, 39);
+            dataSfarsit.TabIndex = 18;
+            // 
+            // butonSalveazaRaport
+            // 
+            butonSalveazaRaport.BackColor = Color.RoyalBlue;
+            butonSalveazaRaport.FlatAppearance.BorderSize = 0;
+            butonSalveazaRaport.FlatStyle = FlatStyle.Flat;
+            butonSalveazaRaport.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            butonSalveazaRaport.ForeColor = Color.White;
+            butonSalveazaRaport.Location = new Point(15, 145);
+            butonSalveazaRaport.Name = "butonSalveazaRaport";
+            butonSalveazaRaport.Size = new Size(625, 45);
+            butonSalveazaRaport.TabIndex = 1;
+            butonSalveazaRaport.Text = "Salveaza raport (.txt)";
+            butonSalveazaRaport.UseVisualStyleBackColor = false;
+            butonSalveazaRaport.Click += meniuSalveazaRaport_Click;
             // 
             // Form1
             // 
@@ -506,10 +572,6 @@
             Controls.Add(tabControlPrincipal);
             Controls.Add(panouActiuni);
             Controls.Add(baraStatus);
-            Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(dataSfarsit);
-            Controls.Add(dataInceput);
             Controls.Add(menuStrip1);
             HelpButton = true;
             MainMenuStrip = menuStrip1;
@@ -536,6 +598,12 @@
             panouReguli.PerformLayout();
             tabelReguli.ResumeLayout(false);
             tabelReguli.PerformLayout();
+            tabIstoric.ResumeLayout(false);
+            splitIstoric.Panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitIstoric).EndInit();
+            splitIstoric.ResumeLayout(false);
+            panouPerioada.ResumeLayout(false);
+            panouPerioada.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -546,10 +614,6 @@
         private ToolStripMenuItem meniuDeschide;
         private ToolStripMenuItem meniuSalveazaRaport;
         private ToolStripMenuItem meniuIesire;
-        private DateTimePicker dataInceput;
-        private DateTimePicker dataSfarsit;
-        private Label label1;
-        private Label label2;
         private StatusStrip baraStatus;
         private ToolStripStatusLabel etichetaStatusFisier;
         private ToolStripStatusLabel etichetaStatusLinie;
@@ -580,5 +644,13 @@
         private DataGridViewTextBoxColumn coloanaMesaj;
         private DataGridViewTextBoxColumn coloanaRegula;
         private Button butonVerifica;
+        private SplitContainer splitIstoric;
+        private Panel panouPerioada;
+        private Label etichetaDeLa;
+        private Label etichetaTitluPerioada;
+        private DateTimePicker dataSfarsit;
+        private Label etichetaPanaLa;
+        private DateTimePicker dataInceput;
+        private Button butonSalveazaRaport;
     }
 }
