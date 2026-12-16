@@ -39,16 +39,17 @@ namespace VerificatorCod.App
             }
 
             string codFaraComentarii = RegulileJavaScript.ScoateComentariile(cod);
+            string codFaraSiruri = RegulileJavaScript.ScoateSirurile(codFaraComentarii);
             int contor = 0;
 
             if (bifaConsoleLog.Checked)
             {
-                probleme.AddRange(RegulileJavaScript.VerificaConsoleLog(codFaraComentarii));
+                probleme.AddRange(RegulileJavaScript.VerificaConsoleLog(codFaraSiruri));
                 contor++;
             }
             if (bifaVar.Checked)
             {
-                probleme.AddRange(RegulileJavaScript.VerificaVar(codFaraComentarii));
+                probleme.AddRange(RegulileJavaScript.VerificaVar(codFaraSiruri));
                 contor++;
             }
             if (bifaEgal.Checked)
