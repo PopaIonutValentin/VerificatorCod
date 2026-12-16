@@ -193,29 +193,27 @@ namespace VerificatorCod.App
             Close();
         }
 
-        private void statusStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
-        {
-
-        }
-
-        private void tabelReguli_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void label5_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
 
         private void PerioadaSchimbata(object sender, EventArgs e)
         {
             ActualizeazaPrevizualizare();
         }
+
+        private void butonDemo_Click(object sender, EventArgs e)
+        {
+            string codDemo =
+    "var scor = 10;\r\n" +
+    "let nota = 9;\r\n" +
+    "if (nota == 10) {\r\n" +
+    "    console.log(\"Nota maxima\");\r\n" +
+    "}\r\n" +
+    "let mesaj = \"Felicitari;\r\n" +
+    "let lista = [1, 2, 3;\r\n" +
+    "/* comentariu lasat deschis";
+
+            casetaCod.Text = codDemo;
+            etichetaStatusFisier.Text = "Fisier: cod demo";
+        }
+
     }
 }

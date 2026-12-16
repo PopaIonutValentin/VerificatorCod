@@ -38,6 +38,8 @@
             etichetaStatusLinie = new ToolStripStatusLabel();
             etichetaStatusCaractere = new ToolStripStatusLabel();
             panouActiuni = new Panel();
+            butonDemo = new Button();
+            butonDeschide = new Button();
             butonVerifica = new Button();
             tabControlPrincipal = new TabControl();
             tabVerificare = new TabPage();
@@ -147,7 +149,6 @@
             baraStatus.Size = new Size(1871, 42);
             baraStatus.TabIndex = 16;
             baraStatus.Text = "statusStrip1";
-            baraStatus.ItemClicked += statusStrip1_ItemClicked;
             // 
             // etichetaStatusFisier
             // 
@@ -171,6 +172,8 @@
             // panouActiuni
             // 
             panouActiuni.BackColor = Color.White;
+            panouActiuni.Controls.Add(butonDemo);
+            panouActiuni.Controls.Add(butonDeschide);
             panouActiuni.Controls.Add(butonVerifica);
             panouActiuni.Dock = DockStyle.Top;
             panouActiuni.Location = new Point(0, 40);
@@ -178,14 +181,47 @@
             panouActiuni.Size = new Size(1871, 56);
             panouActiuni.TabIndex = 17;
             // 
+            // butonDemo
+            // 
+            butonDemo.BackColor = Color.WhiteSmoke;
+            butonDemo.FlatAppearance.BorderColor = Color.Silver;
+            butonDemo.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
+            butonDemo.FlatStyle = FlatStyle.Flat;
+            butonDemo.Location = new Point(220, 8);
+            butonDemo.Name = "butonDemo";
+            butonDemo.Size = new Size(200, 40);
+            butonDemo.TabIndex = 11;
+            butonDemo.Text = "Cod demo";
+            butonDemo.UseVisualStyleBackColor = false;
+            butonDemo.Click += butonDemo_Click;
+            // 
+            // butonDeschide
+            // 
+            butonDeschide.BackColor = Color.WhiteSmoke;
+            butonDeschide.FlatAppearance.BorderColor = Color.Silver;
+            butonDeschide.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
+            butonDeschide.FlatStyle = FlatStyle.Flat;
+            butonDeschide.Location = new Point(10, 8);
+            butonDeschide.Name = "butonDeschide";
+            butonDeschide.Size = new Size(200, 40);
+            butonDeschide.TabIndex = 10;
+            butonDeschide.Text = "Deschide .js";
+            butonDeschide.UseVisualStyleBackColor = false;
+            butonDeschide.Click += meniuDeschide_Click;
+            // 
             // butonVerifica
             // 
-            butonVerifica.Location = new Point(1709, 0);
+            butonVerifica.BackColor = Color.RoyalBlue;
+            butonVerifica.FlatAppearance.BorderSize = 0;
+            butonVerifica.FlatAppearance.MouseOverBackColor = Color.MediumBlue;
+            butonVerifica.FlatStyle = FlatStyle.Flat;
+            butonVerifica.ForeColor = Color.White;
+            butonVerifica.Location = new Point(430, 8);
             butonVerifica.Name = "butonVerifica";
-            butonVerifica.Size = new Size(150, 46);
+            butonVerifica.Size = new Size(200, 40);
             butonVerifica.TabIndex = 9;
             butonVerifica.Text = "Verifica";
-            butonVerifica.UseVisualStyleBackColor = true;
+            butonVerifica.UseVisualStyleBackColor = false;
             butonVerifica.Click += butonVerifica_Click;
             // 
             // tabControlPrincipal
@@ -324,7 +360,6 @@
             etichetaAvertismente.TabIndex = 2;
             etichetaAvertismente.Text = "0 avertismente";
             etichetaAvertismente.TextAlign = ContentAlignment.MiddleCenter;
-            etichetaAvertismente.Click += label5_Click;
             // 
             // etichetaErori
             // 
@@ -385,7 +420,6 @@
             tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
             tabelReguli.Size = new Size(1209, 128);
             tabelReguli.TabIndex = 1;
-            tabelReguli.Paint += tabelReguli_Paint;
             // 
             // bifaParanteze
             // 
@@ -492,7 +526,6 @@
             // 
             splitIstoric.Panel1.Controls.Add(tabelIstoric);
             splitIstoric.Panel1.Controls.Add(panouPerioada);
-            splitIstoric.Panel1.Paint += splitContainer1_Panel1_Paint;
             // 
             // splitIstoric.Panel2
             // 
@@ -740,5 +773,7 @@
         private DataGridViewTextBoxColumn coloanaIstoricAvertismente;
         private TextBox casetaPrevizualizare;
         private Label etichetaTitluPrevizualizare;
+        private Button butonDeschide;
+        private Button butonDemo;
     }
 }
