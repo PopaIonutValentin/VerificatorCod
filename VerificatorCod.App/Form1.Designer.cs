@@ -28,13 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            casetaCod = new TextBox();
-            bifaConsoleLog = new CheckBox();
-            bifaVar = new CheckBox();
-            bifaEgal = new CheckBox();
-            bifaComentarii = new CheckBox();
-            bifaGhilimele = new CheckBox();
-            bifaParanteze = new CheckBox();
             butonVerifica = new Button();
             etichetaSumar = new Label();
             listaProbleme = new ListBox();
@@ -55,95 +48,28 @@
             tabControlPrincipal = new TabControl();
             tabVerificare = new TabPage();
             tabIstoric = new TabPage();
+            splitVerificare = new SplitContainer();
+            casetaCod = new TextBox();
+            panouReguli = new Panel();
+            etichetaTitluReguli = new Label();
+            tabelReguli = new TableLayoutPanel();
+            bifaConsoleLog = new CheckBox();
+            bifaVar = new CheckBox();
+            bifaEgal = new CheckBox();
+            bifaComentarii = new CheckBox();
+            bifaParanteze = new CheckBox();
+            bifaGhilimele = new CheckBox();
             menuStrip1.SuspendLayout();
             baraStatus.SuspendLayout();
             tabControlPrincipal.SuspendLayout();
+            tabVerificare.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitVerificare).BeginInit();
+            splitVerificare.Panel1.SuspendLayout();
+            splitVerificare.Panel2.SuspendLayout();
+            splitVerificare.SuspendLayout();
+            panouReguli.SuspendLayout();
+            tabelReguli.SuspendLayout();
             SuspendLayout();
-            // 
-            // casetaCod
-            // 
-            casetaCod.AcceptsTab = true;
-            casetaCod.Font = new Font("Consolas", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            casetaCod.Location = new Point(128, 131);
-            casetaCod.Multiline = true;
-            casetaCod.Name = "casetaCod";
-            casetaCod.ScrollBars = ScrollBars.Both;
-            casetaCod.Size = new Size(463, 588);
-            casetaCod.TabIndex = 1;
-            casetaCod.WordWrap = false;
-            // 
-            // bifaConsoleLog
-            // 
-            bifaConsoleLog.AutoSize = true;
-            bifaConsoleLog.Checked = true;
-            bifaConsoleLog.CheckState = CheckState.Checked;
-            bifaConsoleLog.Location = new Point(642, 132);
-            bifaConsoleLog.Name = "bifaConsoleLog";
-            bifaConsoleLog.Size = new Size(222, 36);
-            bifaConsoleLog.TabIndex = 2;
-            bifaConsoleLog.Text = "console.log uitat";
-            bifaConsoleLog.UseVisualStyleBackColor = true;
-            // 
-            // bifaVar
-            // 
-            bifaVar.AutoSize = true;
-            bifaVar.Checked = true;
-            bifaVar.CheckState = CheckState.Checked;
-            bifaVar.Location = new Point(642, 174);
-            bifaVar.Name = "bifaVar";
-            bifaVar.RightToLeft = RightToLeft.No;
-            bifaVar.Size = new Size(277, 36);
-            bifaVar.TabIndex = 3;
-            bifaVar.Text = "var in loc de let/const";
-            bifaVar.UseVisualStyleBackColor = true;
-            // 
-            // bifaEgal
-            // 
-            bifaEgal.AutoSize = true;
-            bifaEgal.Checked = true;
-            bifaEgal.CheckState = CheckState.Checked;
-            bifaEgal.Location = new Point(642, 216);
-            bifaEgal.Name = "bifaEgal";
-            bifaEgal.Size = new Size(232, 36);
-            bifaEgal.TabIndex = 4;
-            bifaEgal.Text = "== in loc de ===";
-            bifaEgal.UseVisualStyleBackColor = true;
-            // 
-            // bifaComentarii
-            // 
-            bifaComentarii.AutoSize = true;
-            bifaComentarii.Checked = true;
-            bifaComentarii.CheckState = CheckState.Checked;
-            bifaComentarii.Location = new Point(642, 258);
-            bifaComentarii.Name = "bifaComentarii";
-            bifaComentarii.Size = new Size(267, 36);
-            bifaComentarii.TabIndex = 5;
-            bifaComentarii.Text = "comentarii neinchise";
-            bifaComentarii.UseVisualStyleBackColor = true;
-            // 
-            // bifaGhilimele
-            // 
-            bifaGhilimele.AutoSize = true;
-            bifaGhilimele.Checked = true;
-            bifaGhilimele.CheckState = CheckState.Checked;
-            bifaGhilimele.Location = new Point(642, 300);
-            bifaGhilimele.Name = "bifaGhilimele";
-            bifaGhilimele.Size = new Size(253, 36);
-            bifaGhilimele.TabIndex = 6;
-            bifaGhilimele.Text = "ghilimele neinchise";
-            bifaGhilimele.UseVisualStyleBackColor = true;
-            // 
-            // bifaParanteze
-            // 
-            bifaParanteze.AutoSize = true;
-            bifaParanteze.Checked = true;
-            bifaParanteze.CheckState = CheckState.Checked;
-            bifaParanteze.Location = new Point(642, 342);
-            bifaParanteze.Name = "bifaParanteze";
-            bifaParanteze.Size = new Size(151, 36);
-            bifaParanteze.TabIndex = 7;
-            bifaParanteze.Text = "paranteze";
-            bifaParanteze.UseVisualStyleBackColor = true;
             // 
             // butonVerifica
             // 
@@ -264,7 +190,8 @@
             // etichetaStatusLinie
             // 
             etichetaStatusLinie.Name = "etichetaStatusLinie";
-            etichetaStatusLinie.Size = new Size(83, 32);
+            etichetaStatusLinie.Size = new Size(1447, 32);
+            etichetaStatusLinie.Spring = true;
             etichetaStatusLinie.Text = "Linia 1";
             // 
             // etichetaStatusCaractere
@@ -295,6 +222,7 @@
             // 
             // tabVerificare
             // 
+            tabVerificare.Controls.Add(splitVerificare);
             tabVerificare.Location = new Point(8, 46);
             tabVerificare.Name = "tabVerificare";
             tabVerificare.Padding = new Padding(3);
@@ -313,6 +241,153 @@
             tabIstoric.Text = "Istoric si raport";
             tabIstoric.UseVisualStyleBackColor = true;
             // 
+            // splitVerificare
+            // 
+            splitVerificare.Dock = DockStyle.Fill;
+            splitVerificare.Location = new Point(3, 3);
+            splitVerificare.Name = "splitVerificare";
+            // 
+            // splitVerificare.Panel1
+            // 
+            splitVerificare.Panel1.Controls.Add(casetaCod);
+            // 
+            // splitVerificare.Panel2
+            // 
+            splitVerificare.Panel2.Controls.Add(panouReguli);
+            splitVerificare.Size = new Size(1849, 770);
+            splitVerificare.SplitterDistance = 616;
+            splitVerificare.TabIndex = 0;
+            // 
+            // casetaCod
+            // 
+            casetaCod.AcceptsTab = true;
+            casetaCod.Dock = DockStyle.Fill;
+            casetaCod.Font = new Font("Consolas", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            casetaCod.Location = new Point(0, 0);
+            casetaCod.Multiline = true;
+            casetaCod.Name = "casetaCod";
+            casetaCod.ScrollBars = ScrollBars.Both;
+            casetaCod.Size = new Size(616, 770);
+            casetaCod.TabIndex = 2;
+            casetaCod.WordWrap = false;
+            // 
+            // panouReguli
+            // 
+            panouReguli.BackColor = Color.White;
+            panouReguli.Controls.Add(tabelReguli);
+            panouReguli.Controls.Add(etichetaTitluReguli);
+            panouReguli.Dock = DockStyle.Top;
+            panouReguli.Location = new Point(0, 0);
+            panouReguli.Name = "panouReguli";
+            panouReguli.Padding = new Padding(10);
+            panouReguli.Size = new Size(1229, 180);
+            panouReguli.TabIndex = 0;
+            // 
+            // etichetaTitluReguli
+            // 
+            etichetaTitluReguli.AutoSize = true;
+            etichetaTitluReguli.Dock = DockStyle.Top;
+            etichetaTitluReguli.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            etichetaTitluReguli.Location = new Point(10, 10);
+            etichetaTitluReguli.Name = "etichetaTitluReguli";
+            etichetaTitluReguli.Size = new Size(235, 32);
+            etichetaTitluReguli.TabIndex = 0;
+            etichetaTitluReguli.Text = "Reguli de verificare";
+            // 
+            // tabelReguli
+            // 
+            tabelReguli.ColumnCount = 2;
+            tabelReguli.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tabelReguli.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tabelReguli.Controls.Add(bifaParanteze, 0, 2);
+            tabelReguli.Controls.Add(bifaComentarii, 1, 1);
+            tabelReguli.Controls.Add(bifaEgal, 0, 1);
+            tabelReguli.Controls.Add(bifaVar, 1, 0);
+            tabelReguli.Controls.Add(bifaConsoleLog, 0, 0);
+            tabelReguli.Controls.Add(bifaGhilimele, 1, 2);
+            tabelReguli.Dock = DockStyle.Fill;
+            tabelReguli.Location = new Point(10, 42);
+            tabelReguli.Name = "tabelReguli";
+            tabelReguli.RowCount = 3;
+            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tabelReguli.Size = new Size(1209, 128);
+            tabelReguli.TabIndex = 1;
+            // 
+            // bifaConsoleLog
+            // 
+            bifaConsoleLog.AutoSize = true;
+            bifaConsoleLog.Checked = true;
+            bifaConsoleLog.CheckState = CheckState.Checked;
+            bifaConsoleLog.Location = new Point(3, 3);
+            bifaConsoleLog.Name = "bifaConsoleLog";
+            bifaConsoleLog.Size = new Size(222, 36);
+            bifaConsoleLog.TabIndex = 3;
+            bifaConsoleLog.Text = "console.log uitat";
+            bifaConsoleLog.UseVisualStyleBackColor = true;
+            // 
+            // bifaVar
+            // 
+            bifaVar.AutoSize = true;
+            bifaVar.Checked = true;
+            bifaVar.CheckState = CheckState.Checked;
+            bifaVar.Location = new Point(607, 3);
+            bifaVar.Name = "bifaVar";
+            bifaVar.RightToLeft = RightToLeft.No;
+            bifaVar.Size = new Size(277, 36);
+            bifaVar.TabIndex = 4;
+            bifaVar.Text = "var in loc de let/const";
+            bifaVar.UseVisualStyleBackColor = true;
+            // 
+            // bifaEgal
+            // 
+            bifaEgal.AutoSize = true;
+            bifaEgal.Checked = true;
+            bifaEgal.CheckState = CheckState.Checked;
+            bifaEgal.Location = new Point(3, 45);
+            bifaEgal.Name = "bifaEgal";
+            bifaEgal.Size = new Size(232, 36);
+            bifaEgal.TabIndex = 5;
+            bifaEgal.Text = "== in loc de ===";
+            bifaEgal.UseVisualStyleBackColor = true;
+            // 
+            // bifaComentarii
+            // 
+            bifaComentarii.AutoSize = true;
+            bifaComentarii.Checked = true;
+            bifaComentarii.CheckState = CheckState.Checked;
+            bifaComentarii.Location = new Point(607, 45);
+            bifaComentarii.Name = "bifaComentarii";
+            bifaComentarii.Size = new Size(267, 36);
+            bifaComentarii.TabIndex = 6;
+            bifaComentarii.Text = "comentarii neinchise";
+            bifaComentarii.UseVisualStyleBackColor = true;
+            // 
+            // bifaParanteze
+            // 
+            bifaParanteze.AutoSize = true;
+            bifaParanteze.Checked = true;
+            bifaParanteze.CheckState = CheckState.Checked;
+            bifaParanteze.Location = new Point(3, 87);
+            bifaParanteze.Name = "bifaParanteze";
+            bifaParanteze.Size = new Size(151, 36);
+            bifaParanteze.TabIndex = 8;
+            bifaParanteze.Text = "paranteze";
+            bifaParanteze.UseVisualStyleBackColor = true;
+            // 
+            // bifaGhilimele
+            // 
+            bifaGhilimele.AutoSize = true;
+            bifaGhilimele.Checked = true;
+            bifaGhilimele.CheckState = CheckState.Checked;
+            bifaGhilimele.Location = new Point(607, 87);
+            bifaGhilimele.Name = "bifaGhilimele";
+            bifaGhilimele.Size = new Size(253, 36);
+            bifaGhilimele.TabIndex = 9;
+            bifaGhilimele.Text = "ghilimele neinchise";
+            bifaGhilimele.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -328,13 +403,6 @@
             Controls.Add(listaProbleme);
             Controls.Add(etichetaSumar);
             Controls.Add(butonVerifica);
-            Controls.Add(bifaParanteze);
-            Controls.Add(bifaGhilimele);
-            Controls.Add(bifaComentarii);
-            Controls.Add(bifaEgal);
-            Controls.Add(bifaVar);
-            Controls.Add(bifaConsoleLog);
-            Controls.Add(casetaCod);
             Controls.Add(menuStrip1);
             HelpButton = true;
             MainMenuStrip = menuStrip1;
@@ -346,18 +414,21 @@
             baraStatus.ResumeLayout(false);
             baraStatus.PerformLayout();
             tabControlPrincipal.ResumeLayout(false);
+            tabVerificare.ResumeLayout(false);
+            splitVerificare.Panel1.ResumeLayout(false);
+            splitVerificare.Panel1.PerformLayout();
+            splitVerificare.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitVerificare).EndInit();
+            splitVerificare.ResumeLayout(false);
+            panouReguli.ResumeLayout(false);
+            panouReguli.PerformLayout();
+            tabelReguli.ResumeLayout(false);
+            tabelReguli.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-        private TextBox casetaCod;
-        private CheckBox bifaConsoleLog;
-        private CheckBox bifaVar;
-        private CheckBox bifaEgal;
-        private CheckBox bifaComentarii;
-        private CheckBox bifaGhilimele;
-        private CheckBox bifaParanteze;
         private Button butonVerifica;
         private Label etichetaSumar;
         private ListBox listaProbleme;
@@ -378,5 +449,16 @@
         private TabControl tabControlPrincipal;
         private TabPage tabVerificare;
         private TabPage tabIstoric;
+        private SplitContainer splitVerificare;
+        private TextBox casetaCod;
+        private Panel panouReguli;
+        private TableLayoutPanel tabelReguli;
+        private Label etichetaTitluReguli;
+        private CheckBox bifaParanteze;
+        private CheckBox bifaComentarii;
+        private CheckBox bifaEgal;
+        private CheckBox bifaVar;
+        private CheckBox bifaConsoleLog;
+        private CheckBox bifaGhilimele;
     }
 }
