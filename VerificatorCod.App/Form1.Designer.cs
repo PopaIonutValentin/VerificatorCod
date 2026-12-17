@@ -28,6 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             menuStrip1 = new MenuStrip();
             meniuFisier = new ToolStripMenuItem();
             meniuDeschide = new ToolStripMenuItem();
@@ -46,6 +50,7 @@
             tabVerificare = new TabPage();
             splitVerificare = new SplitContainer();
             casetaCod = new TextBox();
+            panouSpatiuDreapta = new Panel();
             panouRezultate = new Panel();
             tabelProbleme = new DataGridView();
             coloanaTip = new DataGridViewTextBoxColumn();
@@ -57,6 +62,7 @@
             etichetaErori = new Label();
             etichetaTitluRezultate = new Label();
             panouReguli = new Panel();
+            panel1 = new Panel();
             tabelReguli = new TableLayoutPanel();
             bifaParanteze = new CheckBox();
             bifaComentarii = new CheckBox();
@@ -80,6 +86,7 @@
             etichetaTitluPerioada = new Label();
             casetaPrevizualizare = new TextBox();
             etichetaTitluPrevizualizare = new Label();
+            panouSpatiuIstoric = new Panel();
             menuStrip1.SuspendLayout();
             baraStatus.SuspendLayout();
             panouActiuni.SuspendLayout();
@@ -170,7 +177,7 @@
             // etichetaStatusFisier
             // 
             etichetaStatusFisier.Name = "etichetaStatusFisier";
-            etichetaStatusFisier.Size = new Size(1096, 32);
+            etichetaStatusFisier.Size = new Size(1158, 32);
             etichetaStatusFisier.Spring = true;
             etichetaStatusFisier.Text = "Fisier: cod nou";
             etichetaStatusFisier.TextAlign = ContentAlignment.MiddleLeft;
@@ -260,20 +267,20 @@
             // 
             // tabVerificare
             // 
+            tabVerificare.BackColor = Color.FromArgb(243, 244, 246);
             tabVerificare.Controls.Add(splitVerificare);
             tabVerificare.Location = new Point(8, 46);
             tabVerificare.Margin = new Padding(4, 2, 4, 2);
             tabVerificare.Name = "tabVerificare";
-            tabVerificare.Padding = new Padding(4, 2, 4, 2);
+            tabVerificare.Padding = new Padding(12);
             tabVerificare.Size = new Size(1482, 665);
             tabVerificare.TabIndex = 0;
             tabVerificare.Text = "Verificare";
-            tabVerificare.UseVisualStyleBackColor = true;
             // 
             // splitVerificare
             // 
             splitVerificare.Dock = DockStyle.Fill;
-            splitVerificare.Location = new Point(4, 2);
+            splitVerificare.Location = new Point(12, 12);
             splitVerificare.Margin = new Padding(4, 2, 4, 2);
             splitVerificare.Name = "splitVerificare";
             // 
@@ -283,15 +290,18 @@
             // 
             // splitVerificare.Panel2
             // 
+            splitVerificare.Panel2.Controls.Add(panouSpatiuDreapta);
             splitVerificare.Panel2.Controls.Add(panouRezultate);
             splitVerificare.Panel2.Controls.Add(panouReguli);
-            splitVerificare.Size = new Size(1474, 661);
-            splitVerificare.SplitterDistance = 640;
+            splitVerificare.Size = new Size(1458, 641);
+            splitVerificare.SplitterDistance = 633;
+            splitVerificare.SplitterWidth = 12;
             splitVerificare.TabIndex = 0;
             // 
             // casetaCod
             // 
             casetaCod.AcceptsTab = true;
+            casetaCod.BorderStyle = BorderStyle.FixedSingle;
             casetaCod.Dock = DockStyle.Fill;
             casetaCod.Font = new Font("Consolas", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
             casetaCod.HideSelection = false;
@@ -300,16 +310,25 @@
             casetaCod.Multiline = true;
             casetaCod.Name = "casetaCod";
             casetaCod.ScrollBars = ScrollBars.Both;
-            casetaCod.Size = new Size(640, 661);
+            casetaCod.Size = new Size(633, 641);
             casetaCod.TabIndex = 2;
             casetaCod.WordWrap = false;
             casetaCod.Click += casetaCod_Click;
             casetaCod.TextChanged += casetaCod_TextChanged;
             casetaCod.KeyUp += casetaCod_KeyUp;
             // 
+            // panouSpatiuDreapta
+            // 
+            panouSpatiuDreapta.Dock = DockStyle.Top;
+            panouSpatiuDreapta.Location = new Point(0, 179);
+            panouSpatiuDreapta.Name = "panouSpatiuDreapta";
+            panouSpatiuDreapta.Size = new Size(813, 12);
+            panouSpatiuDreapta.TabIndex = 2;
+            // 
             // panouRezultate
             // 
             panouRezultate.BackColor = Color.White;
+            panouRezultate.BorderStyle = BorderStyle.FixedSingle;
             panouRezultate.Controls.Add(tabelProbleme);
             panouRezultate.Controls.Add(panouAntetRezultate);
             panouRezultate.Dock = DockStyle.Fill;
@@ -317,18 +336,41 @@
             panouRezultate.Margin = new Padding(4, 2, 4, 2);
             panouRezultate.Name = "panouRezultate";
             panouRezultate.Padding = new Padding(9, 11, 9, 11);
-            panouRezultate.Size = new Size(830, 482);
+            panouRezultate.Size = new Size(813, 462);
             panouRezultate.TabIndex = 1;
             // 
             // tabelProbleme
             // 
             tabelProbleme.AllowUserToAddRows = false;
             tabelProbleme.AllowUserToDeleteRows = false;
+            tabelProbleme.AllowUserToResizeRows = false;
             tabelProbleme.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             tabelProbleme.BackgroundColor = Color.White;
-            tabelProbleme.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            tabelProbleme.BorderStyle = BorderStyle.None;
+            tabelProbleme.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            tabelProbleme.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(249, 250, 251);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(75, 85, 99);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(249, 250, 251);
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            tabelProbleme.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            tabelProbleme.ColumnHeadersHeight = 50;
+            tabelProbleme.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             tabelProbleme.Columns.AddRange(new DataGridViewColumn[] { coloanaTip, coloanaLinie, coloanaMesaj, coloanaRegula });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(30, 58, 138);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            tabelProbleme.DefaultCellStyle = dataGridViewCellStyle2;
             tabelProbleme.Dock = DockStyle.Fill;
+            tabelProbleme.EnableHeadersVisualStyles = false;
+            tabelProbleme.GridColor = Color.FromArgb(229, 231, 235);
             tabelProbleme.Location = new Point(9, 60);
             tabelProbleme.Margin = new Padding(4, 2, 4, 2);
             tabelProbleme.Name = "tabelProbleme";
@@ -336,7 +378,7 @@
             tabelProbleme.RowHeadersVisible = false;
             tabelProbleme.RowHeadersWidth = 82;
             tabelProbleme.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            tabelProbleme.Size = new Size(812, 411);
+            tabelProbleme.Size = new Size(793, 389);
             tabelProbleme.TabIndex = 1;
             tabelProbleme.CellClick += tabelProbleme_CellClick;
             // 
@@ -377,7 +419,7 @@
             panouAntetRezultate.Location = new Point(9, 11);
             panouAntetRezultate.Margin = new Padding(4, 2, 4, 2);
             panouAntetRezultate.Name = "panouAntetRezultate";
-            panouAntetRezultate.Size = new Size(812, 49);
+            panouAntetRezultate.Size = new Size(793, 49);
             panouAntetRezultate.TabIndex = 0;
             // 
             // etichetaAvertismente
@@ -387,7 +429,7 @@
             etichetaAvertismente.Dock = DockStyle.Right;
             etichetaAvertismente.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             etichetaAvertismente.ForeColor = Color.SaddleBrown;
-            etichetaAvertismente.Location = new Point(494, 0);
+            etichetaAvertismente.Location = new Point(475, 0);
             etichetaAvertismente.Margin = new Padding(4, 0, 4, 0);
             etichetaAvertismente.Name = "etichetaAvertismente";
             etichetaAvertismente.Padding = new Padding(11, 0, 11, 0);
@@ -403,7 +445,7 @@
             etichetaErori.Dock = DockStyle.Right;
             etichetaErori.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             etichetaErori.ForeColor = Color.DarkRed;
-            etichetaErori.Location = new Point(700, 0);
+            etichetaErori.Location = new Point(681, 0);
             etichetaErori.Margin = new Padding(4, 0, 4, 0);
             etichetaErori.Name = "etichetaErori";
             etichetaErori.Padding = new Padding(11, 0, 11, 0);
@@ -428,6 +470,8 @@
             // panouReguli
             // 
             panouReguli.BackColor = Color.White;
+            panouReguli.BorderStyle = BorderStyle.FixedSingle;
+            panouReguli.Controls.Add(panel1);
             panouReguli.Controls.Add(tabelReguli);
             panouReguli.Controls.Add(etichetaTitluReguli);
             panouReguli.Dock = DockStyle.Top;
@@ -435,8 +479,15 @@
             panouReguli.Margin = new Padding(4, 2, 4, 2);
             panouReguli.Name = "panouReguli";
             panouReguli.Padding = new Padding(9, 11, 9, 11);
-            panouReguli.Size = new Size(830, 179);
+            panouReguli.Size = new Size(813, 179);
             panouReguli.TabIndex = 0;
+            // 
+            // panel1
+            // 
+            panel1.Location = new Point(350, 175);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(400, 200);
+            panel1.TabIndex = 2;
             // 
             // tabelReguli
             // 
@@ -457,7 +508,7 @@
             tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
             tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
             tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
-            tabelReguli.Size = new Size(812, 125);
+            tabelReguli.Size = new Size(793, 123);
             tabelReguli.TabIndex = 1;
             // 
             // bifaParanteze
@@ -478,7 +529,7 @@
             bifaComentarii.AutoSize = true;
             bifaComentarii.Checked = true;
             bifaComentarii.CheckState = CheckState.Checked;
-            bifaComentarii.Location = new Point(410, 43);
+            bifaComentarii.Location = new Point(400, 43);
             bifaComentarii.Margin = new Padding(4, 2, 4, 2);
             bifaComentarii.Name = "bifaComentarii";
             bifaComentarii.Size = new Size(267, 36);
@@ -504,7 +555,7 @@
             bifaVar.AutoSize = true;
             bifaVar.Checked = true;
             bifaVar.CheckState = CheckState.Checked;
-            bifaVar.Location = new Point(410, 2);
+            bifaVar.Location = new Point(400, 2);
             bifaVar.Margin = new Padding(4, 2, 4, 2);
             bifaVar.Name = "bifaVar";
             bifaVar.RightToLeft = RightToLeft.No;
@@ -531,7 +582,7 @@
             bifaGhilimele.AutoSize = true;
             bifaGhilimele.Checked = true;
             bifaGhilimele.CheckState = CheckState.Checked;
-            bifaGhilimele.Location = new Point(410, 84);
+            bifaGhilimele.Location = new Point(400, 84);
             bifaGhilimele.Margin = new Padding(4, 2, 4, 2);
             bifaGhilimele.Name = "bifaGhilimele";
             bifaGhilimele.Size = new Size(253, 36);
@@ -553,25 +604,26 @@
             // 
             // tabIstoric
             // 
+            tabIstoric.BackColor = Color.FromArgb(243, 244, 246);
             tabIstoric.Controls.Add(splitIstoric);
             tabIstoric.Location = new Point(8, 46);
             tabIstoric.Margin = new Padding(4, 2, 4, 2);
             tabIstoric.Name = "tabIstoric";
-            tabIstoric.Padding = new Padding(4, 2, 4, 2);
+            tabIstoric.Padding = new Padding(12);
             tabIstoric.Size = new Size(1482, 665);
             tabIstoric.TabIndex = 1;
             tabIstoric.Text = "Istoric si raport";
-            tabIstoric.UseVisualStyleBackColor = true;
             // 
             // splitIstoric
             // 
             splitIstoric.Dock = DockStyle.Fill;
-            splitIstoric.Location = new Point(4, 2);
+            splitIstoric.Location = new Point(12, 12);
             splitIstoric.Margin = new Padding(4, 2, 4, 2);
             splitIstoric.Name = "splitIstoric";
             // 
             // splitIstoric.Panel1
             // 
+            splitIstoric.Panel1.Controls.Add(panouSpatiuIstoric);
             splitIstoric.Panel1.Controls.Add(tabelIstoric);
             splitIstoric.Panel1.Controls.Add(panouPerioada);
             // 
@@ -579,19 +631,42 @@
             // 
             splitIstoric.Panel2.Controls.Add(casetaPrevizualizare);
             splitIstoric.Panel2.Controls.Add(etichetaTitluPrevizualizare);
-            splitIstoric.Size = new Size(1474, 661);
-            splitIstoric.SplitterDistance = 527;
+            splitIstoric.Size = new Size(1458, 641);
+            splitIstoric.SplitterDistance = 521;
+            splitIstoric.SplitterWidth = 12;
             splitIstoric.TabIndex = 0;
             // 
             // tabelIstoric
             // 
             tabelIstoric.AllowUserToAddRows = false;
             tabelIstoric.AllowUserToDeleteRows = false;
+            tabelIstoric.AllowUserToResizeRows = false;
             tabelIstoric.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             tabelIstoric.BackgroundColor = Color.White;
-            tabelIstoric.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            tabelIstoric.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            tabelIstoric.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(249, 250, 251);
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(75, 85, 99);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(249, 250, 251);
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            tabelIstoric.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            tabelIstoric.ColumnHeadersHeight = 50;
+            tabelIstoric.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             tabelIstoric.Columns.AddRange(new DataGridViewColumn[] { coloanaIstoricData, coloanaIstoricErori, coloanaIstoricAvertismente });
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = SystemColors.Window;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            dataGridViewCellStyle4.SelectionForeColor = Color.FromArgb(30, 58, 138);
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            tabelIstoric.DefaultCellStyle = dataGridViewCellStyle4;
             tabelIstoric.Dock = DockStyle.Fill;
+            tabelIstoric.EnableHeadersVisualStyles = false;
+            tabelIstoric.GridColor = Color.FromArgb(229, 231, 235);
             tabelIstoric.Location = new Point(0, 209);
             tabelIstoric.Margin = new Padding(4, 2, 4, 2);
             tabelIstoric.Name = "tabelIstoric";
@@ -599,11 +674,13 @@
             tabelIstoric.RowHeadersVisible = false;
             tabelIstoric.RowHeadersWidth = 82;
             tabelIstoric.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            tabelIstoric.Size = new Size(527, 452);
+            tabelIstoric.Size = new Size(521, 432);
             tabelIstoric.TabIndex = 1;
+            tabelIstoric.CellContentClick += tabelIstoric_CellContentClick;
             // 
             // coloanaIstoricData
             // 
+            coloanaIstoricData.FillWeight = 200F;
             coloanaIstoricData.HeaderText = "Data";
             coloanaIstoricData.MinimumWidth = 10;
             coloanaIstoricData.Name = "coloanaIstoricData";
@@ -626,6 +703,7 @@
             // panouPerioada
             // 
             panouPerioada.BackColor = Color.White;
+            panouPerioada.BorderStyle = BorderStyle.FixedSingle;
             panouPerioada.Controls.Add(butonSalveazaRaport);
             panouPerioada.Controls.Add(dataSfarsit);
             panouPerioada.Controls.Add(etichetaPanaLa);
@@ -637,7 +715,7 @@
             panouPerioada.Margin = new Padding(4, 2, 4, 2);
             panouPerioada.Name = "panouPerioada";
             panouPerioada.Padding = new Padding(9, 11, 9, 11);
-            panouPerioada.Size = new Size(527, 209);
+            panouPerioada.Size = new Size(521, 209);
             panouPerioada.TabIndex = 0;
             // 
             // butonSalveazaRaport
@@ -719,7 +797,7 @@
             casetaPrevizualizare.Name = "casetaPrevizualizare";
             casetaPrevizualizare.ReadOnly = true;
             casetaPrevizualizare.ScrollBars = ScrollBars.Vertical;
-            casetaPrevizualizare.Size = new Size(943, 629);
+            casetaPrevizualizare.Size = new Size(925, 609);
             casetaPrevizualizare.TabIndex = 1;
             // 
             // etichetaTitluPrevizualizare
@@ -733,6 +811,14 @@
             etichetaTitluPrevizualizare.Size = new Size(254, 32);
             etichetaTitluPrevizualizare.TabIndex = 0;
             etichetaTitluPrevizualizare.Text = "Previzualizare raport";
+            // 
+            // panouSpatiuIstoric
+            // 
+            panouSpatiuIstoric.Dock = DockStyle.Top;
+            panouSpatiuIstoric.Location = new Point(0, 209);
+            panouSpatiuIstoric.Name = "panouSpatiuIstoric";
+            panouSpatiuIstoric.Size = new Size(521, 12);
+            panouSpatiuIstoric.TabIndex = 2;
             // 
             // Form1
             // 
@@ -835,5 +921,8 @@
         private Button butonDeschide;
         private Button butonDemo;
         private ToolStripMenuItem meniuVerifica;
+        private Panel panel1;
+        private Panel panouSpatiuDreapta;
+        private Panel panouSpatiuIstoric;
     }
 }

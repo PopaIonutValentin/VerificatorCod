@@ -11,6 +11,9 @@ namespace VerificatorCod.App
         public Form1()
         {
             InitializeComponent();
+            tabelProbleme.RowTemplate.Height = 44;
+            tabelIstoric.RowTemplate.Height = 44;
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -25,7 +28,7 @@ namespace VerificatorCod.App
                 istoric = new List<Verificare>();
                 MessageBox.Show("Fisierul istoric.json este deteriorat si nu a putut fi citit.\nAm facut o copie de siguranta in istoric.json.bak si pornim cu un istoric gol.", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-        ActualizeazaIstoric();
+            ActualizeazaIstoric();
         }
 
         private void butonVerifica_Click(object sender, EventArgs e)
@@ -293,6 +296,11 @@ namespace VerificatorCod.App
         {
             int linie = casetaCod.GetLineFromCharIndex(casetaCod.SelectionStart) + 1;
             etichetaStatusLinie.Text = $"Linia {linie}";
+        }
+
+        private void tabelIstoric_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }
