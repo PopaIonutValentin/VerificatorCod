@@ -222,10 +222,10 @@ namespace VerificatorCod.App
                 return;
             }
 
-            int numarLinie = (int)tabelProbleme.Rows[e.RowIndex].Cells["coloanaLinie"].Value;
+            int numarLinie = Convert.ToInt32(tabelProbleme.Rows[e.RowIndex].Cells["coloanaLinie"].Value);
             int indexLinie = numarLinie - 1;
 
-            if(indexLinie >= casetaCod.Lines.Length)
+            if (indexLinie < 0 || indexLinie >= casetaCod.Lines.Length)
             {
                 return;
             }
@@ -237,6 +237,29 @@ namespace VerificatorCod.App
             casetaCod.Select(start, lungime);
             casetaCod.ScrollToCaret();
             etichetaStatusLinie.Text = $"Linia {numarLinie} selectata";
+        }
+
+        private void casetaCod_TextChanged(object sender, EventArgs e)
+        {
+            int numarCaractere = casetaCod.Text.ReplaceLineEndings("\n").Length;
+            etichetaStatusCaractere.Text = $"Caractere: {numarCaractere} / 100000";
+            ActualizeazaLiniaCurenta();
+        }
+
+        private void casetaCod_KeyUp(object sender, KeyEventArgs e)
+        {
+            ActualizeazaLiniaCurenta();
+        }
+
+        private void casetaCod_Click(object sender, EventArgs e)
+        {
+            ActualizeazaLiniaCurenta();
+        }
+
+        private void ActualizeazaLiniaCurenta()
+        {
+            int linie = casetaCod.GetLineFromCharIndex(casetaCod.SelectionStart) + 1;
+            etichetaStatusLinie.Text = $"Linia {linie}";
         }
     }
 }
