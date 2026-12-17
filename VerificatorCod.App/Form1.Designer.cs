@@ -117,8 +117,7 @@
             // 
             meniuFisier.DropDownItems.AddRange(new ToolStripItem[] { meniuDeschide, meniuVerifica, meniuSalveazaRaport, meniuIesire });
             meniuFisier.Name = "meniuFisier";
-            meniuFisier.ShortcutKeyDisplayString = "Ctrl+O";
-            meniuFisier.ShortcutKeys = Keys.Control | Keys.O;
+            meniuFisier.ShortcutKeyDisplayString = "";
             meniuFisier.Size = new Size(89, 36);
             meniuFisier.Text = "Fisier";
             // 
@@ -293,6 +292,7 @@
             casetaCod.AcceptsTab = true;
             casetaCod.Dock = DockStyle.Fill;
             casetaCod.Font = new Font("Consolas", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            casetaCod.HideSelection = false;
             casetaCod.Location = new Point(0, 0);
             casetaCod.Margin = new Padding(4, 2, 4, 2);
             casetaCod.Multiline = true;
@@ -333,6 +333,7 @@
             tabelProbleme.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             tabelProbleme.Size = new Size(962, 411);
             tabelProbleme.TabIndex = 1;
+            tabelProbleme.CellClick += tabelProbleme_CellClick;
             // 
             // coloanaTip
             // 
@@ -552,7 +553,7 @@
             tabIstoric.Margin = new Padding(4, 2, 4, 2);
             tabIstoric.Name = "tabIstoric";
             tabIstoric.Padding = new Padding(4, 2, 4, 2);
-            tabIstoric.Size = new Size(2963, 1665);
+            tabIstoric.Size = new Size(1482, 665);
             tabIstoric.TabIndex = 1;
             tabIstoric.Text = "Istoric si raport";
             tabIstoric.UseVisualStyleBackColor = true;
@@ -573,8 +574,8 @@
             // 
             splitIstoric.Panel2.Controls.Add(casetaPrevizualizare);
             splitIstoric.Panel2.Controls.Add(etichetaTitluPrevizualizare);
-            splitIstoric.Size = new Size(2955, 1661);
-            splitIstoric.SplitterDistance = 1057;
+            splitIstoric.Size = new Size(1474, 661);
+            splitIstoric.SplitterDistance = 527;
             splitIstoric.TabIndex = 0;
             // 
             // tabelIstoric
@@ -593,7 +594,7 @@
             tabelIstoric.RowHeadersVisible = false;
             tabelIstoric.RowHeadersWidth = 82;
             tabelIstoric.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            tabelIstoric.Size = new Size(1057, 1452);
+            tabelIstoric.Size = new Size(527, 452);
             tabelIstoric.TabIndex = 1;
             // 
             // coloanaIstoricData
@@ -631,7 +632,7 @@
             panouPerioada.Margin = new Padding(4, 2, 4, 2);
             panouPerioada.Name = "panouPerioada";
             panouPerioada.Padding = new Padding(9, 11, 9, 11);
-            panouPerioada.Size = new Size(1057, 209);
+            panouPerioada.Size = new Size(527, 209);
             panouPerioada.TabIndex = 0;
             // 
             // butonSalveazaRaport
@@ -713,7 +714,7 @@
             casetaPrevizualizare.Name = "casetaPrevizualizare";
             casetaPrevizualizare.ReadOnly = true;
             casetaPrevizualizare.ScrollBars = ScrollBars.Vertical;
-            casetaPrevizualizare.Size = new Size(1894, 1629);
+            casetaPrevizualizare.Size = new Size(943, 629);
             casetaPrevizualizare.TabIndex = 1;
             // 
             // etichetaTitluPrevizualizare

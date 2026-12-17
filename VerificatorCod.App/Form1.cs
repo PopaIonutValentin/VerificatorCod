@@ -215,5 +215,28 @@ namespace VerificatorCod.App
             etichetaStatusFisier.Text = "Fisier: cod demo";
         }
 
+        private void tabelProbleme_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
+            int numarLinie = (int)tabelProbleme.Rows[e.RowIndex].Cells["coloanaLinie"].Value;
+            int indexLinie = numarLinie - 1;
+
+            if(indexLinie >= casetaCod.Lines.Length)
+            {
+                return;
+            }
+
+            int start = casetaCod.GetFirstCharIndexFromLine(indexLinie);
+            int lungime = casetaCod.Lines[indexLinie].Length;
+
+            casetaCod.Focus();
+            casetaCod.Select(start, lungime);
+            casetaCod.ScrollToCaret();
+            etichetaStatusLinie.Text = $"Linia {numarLinie} selectata";
+        }
     }
 }
