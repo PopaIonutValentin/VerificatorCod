@@ -1,5 +1,6 @@
 using System.Windows.Forms.Design;
 using VerificatorCod.Library;
+using Newtonsoft.Json;
 
 namespace VerificatorCod.App
 {
@@ -14,8 +15,17 @@ namespace VerificatorCod.App
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            istoric = ManagerIstoric.Incarca(caleIstoric);
-            ActualizeazaIstoric();
+            try
+            {
+                istoric = ManagerIstoric.Incarca(caleIstoric);
+            }
+            catch (JsonException)
+            {
+                File.Copy(caleIstoric, caleIstoric + ".bak", true);
+                istoric = new List<Verificare>();
+                MessageBox.Show("Fisierul istoric.json este deteriorat si nu a putut fi citit.\nAm facut o copie de siguranta in istoric.json.bak si pornim cu un istoric gol.", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        ActualizeazaIstoric();
         }
 
         private void butonVerifica_Click(object sender, EventArgs e)
@@ -158,9 +168,21 @@ namespace VerificatorCod.App
             etichetaStatusFisier.Text = "Fisier: " + Path.GetFileName(dialogDeschide.FileName);
             if (dialogDeschide.ShowDialog() == DialogResult.OK)
             {
-                string text = File.ReadAllText(dialogDeschide.FileName);
-                text = text.ReplaceLineEndings("\r\n");
-                casetaCod.Text = text;
+                try
+                {
+                    string text = File.ReadAllText(dialogDeschide.FileName);
+                    text = text.ReplaceLineEndings("\r\n");
+                    casetaCod.Text = text;
+                    etichetaStatusFisier.Text = "Fisier: " + Path.GetFileName(dialogDeschide.FileName);
+                }
+                catch (IOException)
+                {
+                    MessageBox.Show("Fisierul nu a putut fi citit. Poate este deschis in alt program.", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    MessageBox.Show("Nu ai drept de citire pentru acest fisier.", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
@@ -179,9 +201,20 @@ namespace VerificatorCod.App
 
             if (dialogSalveaza.ShowDialog() == DialogResult.OK)
             {
-                string raport = GeneratorRaport.GenereazaRaport(istoric, dataInceput.Value, dataSfarsit.Value);
-                File.WriteAllText(dialogSalveaza.FileName, raport);
-                MessageBox.Show("Raportul a fost salvat.", "Succes", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                try
+                {
+                    string raport = GeneratorRaport.GenereazaRaport(istoric, dataInceput.Value, dataSfarsit.Value);
+                    File.WriteAllText(dialogSalveaza.FileName, raport);
+                    MessageBox.Show("Raportul a fost salvat.", "Succes", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (IOException)
+                {
+                    MessageBox.Show("Raportul nu a putut fi salvat. Poate fisierul este deschis in alt program.", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    MessageBox.Show("Nu ai drept de scriere in acest folder. Alege alt loc.", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
 
             }
 
