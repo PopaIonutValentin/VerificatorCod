@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace VerificatorCod.Library
+﻿namespace VerificatorCod.Library
 {
     public class Verificare
     {

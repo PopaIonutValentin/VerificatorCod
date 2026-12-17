@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Text;
-using System.Xml;
-
-namespace VerificatorCod.Library
+﻿namespace VerificatorCod.Library
 {
     public class RegulileJavaScript
     {

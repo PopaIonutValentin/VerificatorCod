@@ -53,40 +53,40 @@ namespace VerificatorCod.App
 
             string codFaraComentarii = RegulileJavaScript.ScoateComentariile(cod);
             string codFaraSiruri = RegulileJavaScript.ScoateSirurile(codFaraComentarii);
-            int contor = 0;
+            int numarReguliBifate = 0;
 
             if (bifaConsoleLog.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaConsoleLog(codFaraSiruri));
-                contor++;
+                numarReguliBifate++;
             }
             if (bifaVar.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaVar(codFaraSiruri));
-                contor++;
+                numarReguliBifate++;
             }
             if (bifaEgal.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaEgal(codFaraComentarii));
-                contor++;
+                numarReguliBifate++;
             }
             if (bifaComentarii.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaComentariu(cod));
-                contor++;
+                numarReguliBifate++;
             }
             if (bifaGhilimele.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaGhilimele(codFaraComentarii));
-                contor++;
+                numarReguliBifate++;
             }
             if (bifaParanteze.Checked)
             {
                 probleme.AddRange(RegulileJavaScript.VerificaParanteze(codFaraComentarii));
-                contor++;
+                numarReguliBifate++;
             }
 
-            if (contor == 0)
+            if (numarReguliBifate == 0)
             {
                 MessageBox.Show("Bifeaza cel putin o regula.", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 bifaConsoleLog.Focus();
@@ -121,7 +121,15 @@ namespace VerificatorCod.App
             etichetaAvertismente.Text = $"{numarAvertismente} avertismente";
 
             istoric.Add(new Verificare(DateTime.Now, cod, probleme));
-            ManagerIstoric.Salveaza(istoric, caleIstoric);
+
+            try
+            {
+                ManagerIstoric.Salveaza(istoric, caleIstoric);
+            }
+            catch (IOException)
+            {
+                MessageBox.Show("Istoricul nu a putut fi salvat. Verificarea este afisata, dar nu va aparea in istoric dupa repornire.", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
 
             ActualizeazaIstoric();
         }
