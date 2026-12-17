@@ -1,6 +1,7 @@
 using System.Windows.Forms.Design;
 using VerificatorCod.Library;
 using Newtonsoft.Json;
+using System.ComponentModel;
 
 namespace VerificatorCod.App
 {
@@ -85,6 +86,19 @@ namespace VerificatorCod.App
                 probleme.AddRange(RegulileJavaScript.VerificaParanteze(codFaraComentarii));
                 numarReguliBifate++;
             }
+            if(bifaNode.Checked)
+            {
+                try
+                {
+                    probleme.AddRange(VerificatorNode.VerificaSintaxa(cod));
+                }
+                catch (Win32Exception)
+                {
+                    MessageBox.Show("Node.js nu este instalat pe acest calculator. Instaleaza-l de pe nodejs.org sau debifeaza regula \"sintaxa (Node.js)\".", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                numarReguliBifate++;
+            }
+            
 
             if (numarReguliBifate == 0)
             {

@@ -69,6 +69,7 @@
             bifaVar = new CheckBox();
             bifaConsoleLog = new CheckBox();
             bifaGhilimele = new CheckBox();
+            bifaNode = new CheckBox();
             etichetaTitluReguli = new Label();
             tabIstoric = new TabPage();
             splitIstoric = new SplitContainer();
@@ -321,7 +322,7 @@
             // panouSpatiuDreapta
             // 
             panouSpatiuDreapta.Dock = DockStyle.Top;
-            panouSpatiuDreapta.Location = new Point(0, 179);
+            panouSpatiuDreapta.Location = new Point(0, 220);
             panouSpatiuDreapta.Name = "panouSpatiuDreapta";
             panouSpatiuDreapta.Size = new Size(819, 12);
             panouSpatiuDreapta.TabIndex = 2;
@@ -333,11 +334,11 @@
             panouRezultate.Controls.Add(tabelProbleme);
             panouRezultate.Controls.Add(panouAntetRezultate);
             panouRezultate.Dock = DockStyle.Fill;
-            panouRezultate.Location = new Point(0, 179);
+            panouRezultate.Location = new Point(0, 220);
             panouRezultate.Margin = new Padding(4, 2, 4, 2);
             panouRezultate.Name = "panouRezultate";
             panouRezultate.Padding = new Padding(9, 11, 9, 11);
-            panouRezultate.Size = new Size(819, 535);
+            panouRezultate.Size = new Size(819, 494);
             panouRezultate.TabIndex = 1;
             // 
             // tabelProbleme
@@ -379,7 +380,7 @@
             tabelProbleme.RowHeadersVisible = false;
             tabelProbleme.RowHeadersWidth = 82;
             tabelProbleme.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            tabelProbleme.Size = new Size(799, 462);
+            tabelProbleme.Size = new Size(799, 421);
             tabelProbleme.TabIndex = 1;
             tabelProbleme.CellClick += tabelProbleme_CellClick;
             // 
@@ -479,7 +480,7 @@
             panouReguli.Margin = new Padding(4, 2, 4, 2);
             panouReguli.Name = "panouReguli";
             panouReguli.Padding = new Padding(9, 11, 9, 11);
-            panouReguli.Size = new Size(819, 179);
+            panouReguli.Size = new Size(819, 220);
             panouReguli.TabIndex = 0;
             // 
             // tabelReguli
@@ -493,15 +494,17 @@
             tabelReguli.Controls.Add(bifaVar, 1, 0);
             tabelReguli.Controls.Add(bifaConsoleLog, 0, 0);
             tabelReguli.Controls.Add(bifaGhilimele, 1, 2);
+            tabelReguli.Controls.Add(bifaNode, 0, 3);
             tabelReguli.Dock = DockStyle.Fill;
             tabelReguli.Location = new Point(9, 43);
             tabelReguli.Margin = new Padding(4, 2, 4, 2);
             tabelReguli.Name = "tabelReguli";
-            tabelReguli.RowCount = 3;
-            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
-            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
-            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
-            tabelReguli.Size = new Size(799, 123);
+            tabelReguli.RowCount = 4;
+            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+            tabelReguli.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+            tabelReguli.Size = new Size(799, 164);
             tabelReguli.TabIndex = 1;
             // 
             // bifaParanteze
@@ -582,6 +585,17 @@
             bifaGhilimele.TabIndex = 9;
             bifaGhilimele.Text = "ghilimele neinchise";
             bifaGhilimele.UseVisualStyleBackColor = true;
+            // 
+            // bifaNode
+            // 
+            bifaNode.AutoSize = true;
+            bifaNode.Location = new Point(4, 125);
+            bifaNode.Margin = new Padding(4, 2, 4, 2);
+            bifaNode.Name = "bifaNode";
+            bifaNode.Size = new Size(220, 36);
+            bifaNode.TabIndex = 10;
+            bifaNode.Text = "sintaxa (Node.js)";
+            bifaNode.UseVisualStyleBackColor = true;
             // 
             // etichetaTitluReguli
             // 
@@ -919,5 +933,6 @@
         private ToolStripMenuItem meniuVerifica;
         private Panel panouSpatiuDreapta;
         private Panel panouSpatiuIstoric;
+        private CheckBox bifaNode;
     }
 }
