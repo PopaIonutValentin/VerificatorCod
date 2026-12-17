@@ -10,7 +10,6 @@ namespace VerificatorCod.App
         public Form1()
         {
             InitializeComponent();
-
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -156,6 +155,7 @@ namespace VerificatorCod.App
         {
             OpenFileDialog dialogDeschide = new OpenFileDialog();
             dialogDeschide.Filter = "Fisiere JavaScript (*.js)|*.js|Toate fisierele (*.*)|*.*";
+            etichetaStatusFisier.Text = "Fisier: " + Path.GetFileName(dialogDeschide.FileName);
             if (dialogDeschide.ShowDialog() == DialogResult.OK)
             {
                 string text = File.ReadAllText(dialogDeschide.FileName);
