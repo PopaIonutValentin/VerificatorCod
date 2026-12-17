@@ -87,6 +87,19 @@
             etichetaTitluPerioada = new Label();
             casetaPrevizualizare = new TextBox();
             etichetaTitluPrevizualizare = new Label();
+            tabReparare = new TabPage();
+            splitReparare = new SplitContainer();
+            panouOptiuniReparare = new Panel();
+            etichetaRezumat = new Label();
+            butonGenereaza = new Button();
+            bifaEgalStrict = new CheckBox();
+            bifaVarInLet = new CheckBox();
+            bifaStergeConsoleLog = new CheckBox();
+            bifaStergeComentarii = new CheckBox();
+            etichetaTitluReparare = new Label();
+            casetaCodReparat = new TextBox();
+            butonAplica = new Button();
+            etichetaTitluCodReparat = new Label();
             menuStrip1.SuspendLayout();
             baraStatus.SuspendLayout();
             panouActiuni.SuspendLayout();
@@ -108,6 +121,12 @@
             splitIstoric.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tabelIstoric).BeginInit();
             panouPerioada.SuspendLayout();
+            tabReparare.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitReparare).BeginInit();
+            splitReparare.Panel1.SuspendLayout();
+            splitReparare.Panel2.SuspendLayout();
+            splitReparare.SuspendLayout();
+            panouOptiuniReparare.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
@@ -257,6 +276,7 @@
             // 
             tabControlPrincipal.Controls.Add(tabVerificare);
             tabControlPrincipal.Controls.Add(tabIstoric);
+            tabControlPrincipal.Controls.Add(tabReparare);
             tabControlPrincipal.Dock = DockStyle.Fill;
             tabControlPrincipal.Location = new Point(0, 95);
             tabControlPrincipal.Margin = new Padding(4, 2, 4, 2);
@@ -693,7 +713,6 @@
             tabelIstoric.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             tabelIstoric.Size = new Size(808, 505);
             tabelIstoric.TabIndex = 1;
-            tabelIstoric.CellContentClick += tabelIstoric_CellContentClick;
             // 
             // coloanaIstoricData
             // 
@@ -829,6 +848,175 @@
             etichetaTitluPrevizualizare.TabIndex = 0;
             etichetaTitluPrevizualizare.Text = "Previzualizare raport";
             // 
+            // tabReparare
+            // 
+            tabReparare.BackColor = Color.FromArgb(243, 244, 246);
+            tabReparare.Controls.Add(splitReparare);
+            tabReparare.Location = new Point(8, 46);
+            tabReparare.Name = "tabReparare";
+            tabReparare.Padding = new Padding(12);
+            tabReparare.Size = new Size(1758, 738);
+            tabReparare.TabIndex = 2;
+            tabReparare.Text = "Reparare";
+            // 
+            // splitReparare
+            // 
+            splitReparare.Dock = DockStyle.Fill;
+            splitReparare.Location = new Point(12, 12);
+            splitReparare.Name = "splitReparare";
+            // 
+            // splitReparare.Panel1
+            // 
+            splitReparare.Panel1.Controls.Add(panouOptiuniReparare);
+            // 
+            // splitReparare.Panel2
+            // 
+            splitReparare.Panel2.Controls.Add(casetaCodReparat);
+            splitReparare.Panel2.Controls.Add(butonAplica);
+            splitReparare.Panel2.Controls.Add(etichetaTitluCodReparat);
+            splitReparare.Size = new Size(1734, 714);
+            splitReparare.SplitterDistance = 808;
+            splitReparare.SplitterWidth = 12;
+            splitReparare.TabIndex = 0;
+            // 
+            // panouOptiuniReparare
+            // 
+            panouOptiuniReparare.BackColor = Color.White;
+            panouOptiuniReparare.BorderStyle = BorderStyle.FixedSingle;
+            panouOptiuniReparare.Controls.Add(etichetaRezumat);
+            panouOptiuniReparare.Controls.Add(butonGenereaza);
+            panouOptiuniReparare.Controls.Add(bifaEgalStrict);
+            panouOptiuniReparare.Controls.Add(bifaVarInLet);
+            panouOptiuniReparare.Controls.Add(bifaStergeConsoleLog);
+            panouOptiuniReparare.Controls.Add(bifaStergeComentarii);
+            panouOptiuniReparare.Controls.Add(etichetaTitluReparare);
+            panouOptiuniReparare.Dock = DockStyle.Top;
+            panouOptiuniReparare.Location = new Point(0, 0);
+            panouOptiuniReparare.Name = "panouOptiuniReparare";
+            panouOptiuniReparare.Padding = new Padding(9, 11, 9, 11);
+            panouOptiuniReparare.Size = new Size(808, 420);
+            panouOptiuniReparare.TabIndex = 0;
+            // 
+            // etichetaRezumat
+            // 
+            etichetaRezumat.Location = new Point(12, 305);
+            etichetaRezumat.Name = "etichetaRezumat";
+            etichetaRezumat.Size = new Size(760, 110);
+            etichetaRezumat.TabIndex = 6;
+            // 
+            // butonGenereaza
+            // 
+            butonGenereaza.BackColor = Color.RoyalBlue;
+            butonGenereaza.FlatAppearance.BorderSize = 0;
+            butonGenereaza.FlatStyle = FlatStyle.Flat;
+            butonGenereaza.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            butonGenereaza.ForeColor = Color.White;
+            butonGenereaza.Location = new Point(12, 245);
+            butonGenereaza.Name = "butonGenereaza";
+            butonGenereaza.Size = new Size(300, 45);
+            butonGenereaza.TabIndex = 5;
+            butonGenereaza.Text = "Genereaza";
+            butonGenereaza.UseVisualStyleBackColor = false;
+            butonGenereaza.Click += butonGenereaza_Click;
+            // 
+            // bifaEgalStrict
+            // 
+            bifaEgalStrict.AutoSize = true;
+            bifaEgalStrict.Location = new Point(12, 186);
+            bifaEgalStrict.Name = "bifaEgalStrict";
+            bifaEgalStrict.Size = new Size(312, 36);
+            bifaEgalStrict.TabIndex = 4;
+            bifaEgalStrict.Text = "== -> ===  si  != -> !==";
+            bifaEgalStrict.UseVisualStyleBackColor = true;
+            // 
+            // bifaVarInLet
+            // 
+            bifaVarInLet.AutoSize = true;
+            bifaVarInLet.Checked = true;
+            bifaVarInLet.CheckState = CheckState.Checked;
+            bifaVarInLet.Location = new Point(12, 144);
+            bifaVarInLet.Name = "bifaVarInLet";
+            bifaVarInLet.Size = new Size(145, 36);
+            bifaVarInLet.TabIndex = 3;
+            bifaVarInLet.Text = "var -> let";
+            bifaVarInLet.UseVisualStyleBackColor = true;
+            // 
+            // bifaStergeConsoleLog
+            // 
+            bifaStergeConsoleLog.AutoSize = true;
+            bifaStergeConsoleLog.Checked = true;
+            bifaStergeConsoleLog.CheckState = CheckState.Checked;
+            bifaStergeConsoleLog.Location = new Point(12, 102);
+            bifaStergeConsoleLog.Name = "bifaStergeConsoleLog";
+            bifaStergeConsoleLog.Size = new Size(242, 36);
+            bifaStergeConsoleLog.TabIndex = 2;
+            bifaStergeConsoleLog.Text = "Sterge console.log";
+            bifaStergeConsoleLog.UseVisualStyleBackColor = true;
+            // 
+            // bifaStergeComentarii
+            // 
+            bifaStergeComentarii.AutoSize = true;
+            bifaStergeComentarii.Checked = true;
+            bifaStergeComentarii.CheckState = CheckState.Checked;
+            bifaStergeComentarii.Location = new Point(12, 60);
+            bifaStergeComentarii.Name = "bifaStergeComentarii";
+            bifaStergeComentarii.Size = new Size(253, 36);
+            bifaStergeComentarii.TabIndex = 1;
+            bifaStergeComentarii.Text = "Sterge comentariile";
+            bifaStergeComentarii.UseVisualStyleBackColor = true;
+            // 
+            // etichetaTitluReparare
+            // 
+            etichetaTitluReparare.AutoSize = true;
+            etichetaTitluReparare.Dock = DockStyle.Top;
+            etichetaTitluReparare.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            etichetaTitluReparare.Location = new Point(9, 11);
+            etichetaTitluReparare.Name = "etichetaTitluReparare";
+            etichetaTitluReparare.Size = new Size(154, 32);
+            etichetaTitluReparare.TabIndex = 0;
+            etichetaTitluReparare.Text = "Ce sa repare";
+            // 
+            // casetaCodReparat
+            // 
+            casetaCodReparat.BackColor = Color.White;
+            casetaCodReparat.Dock = DockStyle.Fill;
+            casetaCodReparat.Font = new Font("Consolas", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            casetaCodReparat.Location = new Point(0, 32);
+            casetaCodReparat.Multiline = true;
+            casetaCodReparat.Name = "casetaCodReparat";
+            casetaCodReparat.ReadOnly = true;
+            casetaCodReparat.ScrollBars = ScrollBars.Both;
+            casetaCodReparat.Size = new Size(914, 637);
+            casetaCodReparat.TabIndex = 2;
+            casetaCodReparat.WordWrap = false;
+            // 
+            // butonAplica
+            // 
+            butonAplica.BackColor = Color.RoyalBlue;
+            butonAplica.Dock = DockStyle.Bottom;
+            butonAplica.FlatAppearance.BorderSize = 0;
+            butonAplica.FlatStyle = FlatStyle.Flat;
+            butonAplica.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            butonAplica.ForeColor = Color.White;
+            butonAplica.Location = new Point(0, 669);
+            butonAplica.Name = "butonAplica";
+            butonAplica.Size = new Size(914, 45);
+            butonAplica.TabIndex = 1;
+            butonAplica.Text = "Aplica in editor";
+            butonAplica.UseVisualStyleBackColor = false;
+            butonAplica.Click += butonAplica_Click;
+            // 
+            // etichetaTitluCodReparat
+            // 
+            etichetaTitluCodReparat.AutoSize = true;
+            etichetaTitluCodReparat.Dock = DockStyle.Top;
+            etichetaTitluCodReparat.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            etichetaTitluCodReparat.Location = new Point(0, 0);
+            etichetaTitluCodReparat.Name = "etichetaTitluCodReparat";
+            etichetaTitluCodReparat.Size = new Size(334, 32);
+            etichetaTitluCodReparat.TabIndex = 0;
+            etichetaTitluCodReparat.Text = "Cod reparat (previzualizare)";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -874,6 +1062,14 @@
             ((System.ComponentModel.ISupportInitialize)tabelIstoric).EndInit();
             panouPerioada.ResumeLayout(false);
             panouPerioada.PerformLayout();
+            tabReparare.ResumeLayout(false);
+            splitReparare.Panel1.ResumeLayout(false);
+            splitReparare.Panel2.ResumeLayout(false);
+            splitReparare.Panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)splitReparare).EndInit();
+            splitReparare.ResumeLayout(false);
+            panouOptiuniReparare.ResumeLayout(false);
+            panouOptiuniReparare.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -934,5 +1130,18 @@
         private Panel panouSpatiuDreapta;
         private Panel panouSpatiuIstoric;
         private CheckBox bifaNode;
+        private TabPage tabReparare;
+        private SplitContainer splitReparare;
+        private Panel panouOptiuniReparare;
+        private CheckBox bifaEgalStrict;
+        private CheckBox bifaVarInLet;
+        private CheckBox bifaStergeConsoleLog;
+        private CheckBox bifaStergeComentarii;
+        private Label etichetaTitluReparare;
+        private Label etichetaRezumat;
+        private Button butonGenereaza;
+        private Label etichetaTitluCodReparat;
+        private TextBox casetaCodReparat;
+        private Button butonAplica;
     }
 }

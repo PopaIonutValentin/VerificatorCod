@@ -86,7 +86,7 @@ namespace VerificatorCod.App
                 probleme.AddRange(RegulileJavaScript.VerificaParanteze(codFaraComentarii));
                 numarReguliBifate++;
             }
-            if(bifaNode.Checked)
+            if (bifaNode.Checked)
             {
                 try
                 {
@@ -98,7 +98,7 @@ namespace VerificatorCod.App
                 }
                 numarReguliBifate++;
             }
-            
+
 
             if (numarReguliBifate == 0)
             {
@@ -320,9 +320,62 @@ namespace VerificatorCod.App
             etichetaStatusLinie.Text = $"Linia {linie}";
         }
 
-        private void tabelIstoric_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void butonGenereaza_Click(object sender, EventArgs e)
         {
+            string cod = casetaCod.Text.ReplaceLineEndings("\n");
 
+            if(string.IsNullOrWhiteSpace(cod))
+            {
+                MessageBox.Show("Nu exista cod de reparat. Scrie sau deschide cod in tab-ul Verificare.", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!bifaStergeComentarii.Checked && !bifaStergeConsoleLog.Checked && !bifaVarInLet.Checked && !bifaEgalStrict.Checked)
+            {
+                MessageBox.Show("Bifeaza cel putin o reparare.", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            List<string> rezumat = new List<string>();
+            int numarModificari;
+
+            if (bifaStergeComentarii.Checked)
+            {
+                cod = ReparatorCod.StergeComentariile(cod, out numarModificari);
+                rezumat.Add($"{numarModificari} linii cu comentarii curatate");
+            }
+            if (bifaStergeConsoleLog.Checked)
+            {
+                cod = ReparatorCod.StergeConsoleLog(cod, out numarModificari);
+                rezumat.Add($"{numarModificari} console.log sterse");
+            }
+            if (bifaVarInLet.Checked)
+            {
+                cod = ReparatorCod.InlocuiesteVar(cod, out numarModificari);
+                rezumat.Add($"{numarModificari} var inlocuite cu let");
+            }
+            if (bifaEgalStrict.Checked)
+            {
+                cod = ReparatorCod.InlocuiesteEgal(cod, out numarModificari);
+                rezumat.Add($"{numarModificari} == si != inlocuite");
+            }
+
+            casetaCodReparat.Text = cod.ReplaceLineEndings("\r\n");
+            etichetaRezumat.Text = "S-au facut: " + string.Join(", ", rezumat) + ".";
+        }
+        private void butonAplica_Click(object sender, EventArgs e)
+        {
+            if (casetaCodReparat.Text == "")
+            {
+                MessageBox.Show("Apasa intai Genereaza.", "Atentie", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            casetaCod.Text = casetaCodReparat.Text;
+            casetaCodReparat.Text = "";
+            etichetaRezumat.Text = "";
+            tabControlPrincipal.SelectedTab = tabVerificare;
+            butonVerifica_Click(sender, e);
         }
     }
 }
